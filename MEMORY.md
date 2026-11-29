@@ -8,14 +8,17 @@ This is the shared, persistent log of project state, build decisions, changes, u
 
 - **Project:** Croft — On-chain personal homepages with untrusted third-party widgets on Gno.land (Gnome Tavern Hackathon)
 - **Deadline:** 18 Dec 2026, 01:00 UTC (target submission: 17 Dec 2026)
-- **Current Phase:** Phase 0 (Workspace & Governance Setup) → Next: Phase 1 (M0 Spikes & VERIFY)
+- **Current Phase:** Phase 1 (M0 Spikes & VERIFY) **COMPLETE** → Next: Phase 2 (M1 Kit + Host)
 - **Active Orchestrator:** Cloud Orchestrator (Antigravity); Local Orchestrator not yet onboarded
 - **Public Code Repo:** `deyoungjohn/croft` (`/home/antigravity/deyoungjohn/croft`)
 - **Private Lab Repo:** `deyoungjohn/croft-lab` (`/home/antigravity/deyoungjohn/croft-lab`)
 - **Target Testnet:** Onyx (`onyx-1`)
-  - RPC: `https://rpc.onyx.testnets.gno.land:443` (verified reachable 2026-11-29; node version `v1.0.0-rc.0`, block height `1506870+`)
-  - Faucet: `https://faucet.gno.land`
-- **Registered Namespaces:** `<ns>` = *TBD in M0*, `<ns2>` (third-party demo) = *TBD in M0*
+  - RPC: `https://rpc.onyx.testnets.gno.land:443` (verified reachable 2026-11-29; node version `v1.0.0-rc.0`, block height `1507145+`)
+  - Gnoweb: `https://onyx.testnets.gno.land`
+  - Agent Faucet: `https://faucet-agent.onyx.testnets.gno.land`
+- **Registered Namespaces (live on Onyx):**
+  - `<ns>` = **`nym-croft001`** (owner `g12q0hsqt0pkmdmzrqjmmesqt0j4a6c6n2752gun`, height `1507139`, key `croft-deployer` in devbox `~/.gnokey-croft`)
+  - `<ns2>` = **`nym-croft002`** (owner `g10t5qrzt0h30nee5utjpluf5080e3xh80hwngh2`, height `1507140`, key `croft-thirdparty` in devbox `~/.gnokey-croft`)
 - **Gno Toolchain:** `gnolang/gno` `v1.8.0` (published 2026-11-17) installed in Cloud Orchestrator devbox; source at `/home/antigravity/gno-src`
 
 ---
@@ -24,10 +27,11 @@ This is the shared, persistent log of project state, build decisions, changes, u
 
 | ID | Date | Decision | Rationale |
 |---|---|---|---|
-| DEC-001 | 2026-11-29 | Dual-repo split (`croft-lab` private, `croft` public) + Orchestrator-only `main` push | Keeps internal coordination/prompts private and enforces PR review discipline once worker agents join. |
+| DEC-001 | 2026-11-29 | Dual-repo split (`croft-lab` private, `croft` public) + Orchestrator-only `main` push on `croft` | Keeps internal coordination/prompts private and enforces PR review discipline on production code. |
 | DEC-002 | 2026-11-29 | Install `gnolang/gno` `v1.8.0` (`gno`, `gnokey`, `gnodev`) + shallow source checkout | Matches latest release for local testing and provides `examples/` for mandatory `VERIFY` checks. |
+| DEC-003 | 2026-11-29 | Use `<ns>=nym-croft001` & `<ns2>=nym-croft002`, direct `Widget` storage + `<gno-foreign>`, normal deploy cadence | `gpao` verified at 38s; Interrealm v2 `Widget` spike passed; all 5 M0 gates closed. |
 
-*(See `Orchestrator.md` for full governance details and pending M0 decision gates.)*
+*(See `Orchestrator.md` for full governance details and closed M0 decision gates.)*
 
 ---
 
@@ -35,30 +39,37 @@ This is the shared, persistent log of project state, build decisions, changes, u
 
 | Package / Realm | Path | Version | Deployed Height / Tx | gpao Status |
 |---|---|---|---|---|
-| `croftkit` | `gno.land/p/<ns>/croftkit/v0` | v0 | *Not deployed* | Pending |
-| `croft` (host) | `gno.land/r/<ns>/croft/v0` | v0 | *Not deployed* | Pending |
-| `guestbook` | `gno.land/r/<ns>/guestbook/v0` | v0 | *Not deployed* | Pending |
-| `tipjar` | `gno.land/r/<ns>/tipjar/v0` | v0 | *Not deployed* | Pending |
-| `feed` | `gno.land/r/<ns>/feed/v0` | v0 | *Not deployed* | Pending |
-| `home` (Mode B) | `gno.land/r/<ns>/home/v0` | v0 | *Not deployed* | Pending |
-| `dice` (3rd-party) | `gno.land/r/<ns2>/dice/v0` | v0 | *Not deployed* | Pending |
+| `ping` (M0 spike) | `gno.land/p/nym-croft001/ping/v0` | v0 | `1507145` / `87jr2xn0CBUqpahsmI3ehbw1XkP5a5myHDJ0XRkvWkM=` | **Active (38s)** |
+| `croftkit` | `gno.land/p/nym-croft001/croftkit/v0` | v0 | *Not deployed* | Pending |
+| `croft` (host) | `gno.land/r/nym-croft001/croft/v0` | v0 | *Not deployed* | Pending |
+| `guestbook` | `gno.land/r/nym-croft001/guestbook/v0` | v0 | *Not deployed* | Pending |
+| `tipjar` | `gno.land/r/nym-croft001/tipjar/v0` | v0 | *Not deployed* | Pending |
+| `feed` | `gno.land/r/nym-croft001/feed/v0` | v0 | *Not deployed* | Pending |
+| `home` (Mode B) | `gno.land/r/nym-croft001/home/v0` | v0 | *Not deployed* | Pending |
+| `dice` (3rd-party) | `gno.land/r/nym-croft002/dice/v0` | v0 | *Not deployed* | Pending |
 
 ---
 
 ## 4. Open Questions / Active Blockers
 
-6 of 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.md` (`V1`–`V9`):
+All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.md` (`V1`–`V10`):
 1. ~~`r/sys/names` ownership check~~ → **VERIFIED:** `r/sys/names.IsAuthorizedAddressForNamespace(addr, ns)`
 2. ~~`txlink` `-send` support~~ → **VERIFIED:** `p/moul/txlink/v0` `.SetSend("1000000ugnot")`
 3. ~~Interrealm v2 third-party `Widget` storage~~ → **VERIFIED (gno test spike passed):** `cross(cur)` + Borrow Rule #1 + `p/nt/markdown/foreign/v0` (`<gno-foreign>`)
 4. ~~Storage-deposit payer/refund~~ → **VERIFIED:** Onyx `storage_price=100ugnot`, `restricted_denoms=[]` (tx sender pays & receives delete refunds)
 5. ~~`gnomcp` session scoping~~ → **VERIFIED (`v0.13.1`):** `gno_session_propose` supports `allow_paths`, `spend_limit`, `expires_in`; `gno_call` supports `identity="session"`
-6. **PENDING (live Onyx tx):** `gpao` approval latency timing & `<ns>` registration (`nym-croft001` / `nym-croft002` confirmed available)
+6. ~~`gpao` approval latency~~ → **VERIFIED (live Onyx tx):** `gno.land/p/nym-croft001/ping/v0` activated in **38 seconds**
 7. ~~Block height source~~ → **VERIFIED:** `chain/runtime.ChainHeight() int64`
 
 ---
 
 ## 5. Chronological Change Log
+
+### 2026-11-29 — M0 Complete: Onyx Namespaces Registered & `gpao` Timed at 38s (Cloud Orchestrator)
+- Generated two testnet keys outside git (`~/.gnokey-croft`: `croft-deployer`, `croft-thirdparty`) and funded each with 50 GNOT via `https://faucet-agent.onyx.testnets.gno.land/fund`.
+- Registered `nym-croft001` (height `1507139`) and `nym-croft002` (height `1507140`) on Onyx; verified both via `r/sys/names.IsAuthorizedAddressForNamespace`.
+- Deployed `gno.land/p/nym-croft001/ping/v0` (height `1507145`); `gpao` activated it in **38 seconds** (`Ping() == "pong"`).
+- Closed `GATE-M0-3` in `Orchestrator.md`; all 10 `VERIFY` items (`V1`–`V10`) are now **VERIFIED**. Ready for **M1 (Kit + Host)**.
 
 ### 2026-11-29 — M0 Verification Spikes (`V1`–`V9`) Complete (Cloud Orchestrator)
 - Updated `AGENTS.md` / `Orchestrator.md`: Rule 1 applies to public `croft` repo; any agent may push directly to `croft-lab` `main`.
