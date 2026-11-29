@@ -47,18 +47,25 @@ This is the shared, persistent log of project state, build decisions, changes, u
 
 ## 4. Open Questions / Active Blockers
 
-All 7 open questions from Blueprint §14 are tracked in `croft/docs/VERIFY.md` for M0 Spikes:
-1. `r/sys/names` / `r/sys/namereg` realm-callable ownership check
-2. `txlink` / `$help` `-send` coin attachment support
-3. Interrealm v2 third-party `Widget` interface storage & canonical-type check (§11.3)
-4. Storage-deposit payer semantics for realm writes in user transactions
-5. `gnomcp` session fields (path allowlist, spend cap, expiry)
-6. `gpao` approval latency on Onyx & version re-approval rules
-7. Block height / time source availability for guestbook rate limits
+6 of 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.md` (`V1`–`V9`):
+1. ~~`r/sys/names` ownership check~~ → **VERIFIED:** `r/sys/names.IsAuthorizedAddressForNamespace(addr, ns)`
+2. ~~`txlink` `-send` support~~ → **VERIFIED:** `p/moul/txlink/v0` `.SetSend("1000000ugnot")`
+3. ~~Interrealm v2 third-party `Widget` storage~~ → **VERIFIED (gno test spike passed):** `cross(cur)` + Borrow Rule #1 + `p/nt/markdown/foreign/v0` (`<gno-foreign>`)
+4. ~~Storage-deposit payer/refund~~ → **VERIFIED:** Onyx `storage_price=100ugnot`, `restricted_denoms=[]` (tx sender pays & receives delete refunds)
+5. ~~`gnomcp` session scoping~~ → **VERIFIED (`v0.13.1`):** `gno_session_propose` supports `allow_paths`, `spend_limit`, `expires_in`; `gno_call` supports `identity="session"`
+6. **PENDING (live Onyx tx):** `gpao` approval latency timing & `<ns>` registration (`nym-croft001` / `nym-croft002` confirmed available)
+7. ~~Block height source~~ → **VERIFIED:** `chain/runtime.ChainHeight() int64`
 
 ---
 
 ## 5. Chronological Change Log
+
+### 2026-11-29 — M0 Verification Spikes (`V1`–`V9`) Complete (Cloud Orchestrator)
+- Updated `AGENTS.md` / `Orchestrator.md`: Rule 1 applies to public `croft` repo; any agent may push directly to `croft-lab` `main`.
+- Verified `V1`–`V9` against `gnolang/gno` `v1.8.0`, live Onyx (`onyx-1`), and `gnoverse/gno-mcp` `v0.13.1`.
+- Ran empirical `gno test` spike confirming third-party `Widget` interface storage + `Render(ctx)` under Interrealm v2 `cross(cur)` semantics.
+- Closed `GATE-M0-1`, `GATE-M0-2`, `GATE-M0-4`, `GATE-M0-5` in `Orchestrator.md`; logged 5 friction/API-delta items (`FL-001`–`FL-005`) in `FRICTION_LOG.md`.
+- Only `V10` (live Onyx `<ns>` registration + `gpao` timing test) remains before starting M1.
 
 ### 2026-11-29 — Workspace & Governance Bootstrap (Cloud Orchestrator)
 - Read `croft_architecture_blueprint.md` (543 lines, M0–M6 plan, §8 security model T1–T12).

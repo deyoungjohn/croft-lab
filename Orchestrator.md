@@ -27,7 +27,7 @@ This document tracks orchestrator topology, handoff rules, and all orchestrator-
 - **Decision:**
   - `deyoungjohn/croft-lab` (private) holds internal agent rules (`AGENTS.md`), orchestrator decisions (`Orchestrator.md`), phased build plan (`BUILD_PLAN.md`), permanent memory (`MEMORY.md`), friction log (`FRICTION_LOG.md`), blueprint, handoffs, and prompts.
   - `deyoungjohn/croft` (public) holds all production Gno code, tests, scripts, agent skill, public docs, and CI.
-  - Rule 1 enforced: Only orchestrators push to `main`; all other agents push to branches and open PRs.
+  - Rule 1 enforced on `deyoungjohn/croft`: Only orchestrators push to `main`; all other agents push to branches and open PRs. In `deyoungjohn/croft-lab` (private docs only, no CI), any agent may push directly to `main`.
   - Cloud Orchestrator operates as sole orchestrator and pushes directly to `main` until Local Orchestrator joins.
 - **Status:** Active
 
@@ -40,14 +40,12 @@ This document tracks orchestrator topology, handoff rules, and all orchestrator-
 
 ---
 
-## 3. Pending M0 Decision Gates (From Blueprint §10)
+## 3. M0 Decision Gates (From Blueprint §10)
 
-These decisions will be resolved and logged here upon completing M0 Spikes:
-
-| Gate | Question | Decision Rule | Status |
+| Gate | Question | Decision / Outcome | Status |
 |---|---|---|---|
-| **GATE-M0-1** | Can `gnomcp` sessions be path-limited to Croft realms? | If **no** → agent path prints ready-to-sign `gnokey` commands and txlinks only (still demoable). | Pending |
-| **GATE-M0-2** | Can host realm store & call third-party `Widget` interface values safely (interrealm v2 §11.3)? | If **no** → third-party widget slots render via `<gno-frame>` embedding `r/<ns2>/dice/v0:widget/<owner>`, preserving tier rules. | Pending |
-| **GATE-M0-3** | How long does `gpao` package approval take on Onyx? | If **> 24 hours** → deploy all packages in one batch by **2 Dec** and freeze package paths early. | Pending |
-| **GATE-M0-4** | Can `txlink` / `$help` attach `-send` coins for Tip Jar buttons? | If **no** → button opens `$help` with instructions; agent & CLI print `gnokey ... -send 1000000ugnot`. | Pending |
-| **GATE-M0-5** | Does `r/sys/names` / `r/sys/namereg` expose a realm-callable ownership check? | Follow verified API for `Claim(cur, handle)`; document in `docs/VERIFY.md`. | Pending |
+| **GATE-M0-1** | Can `gnomcp` sessions be path-limited to Croft realms? | **YES (`v0.13.1`).** `gno_session_propose` enforces `allow_paths`, `spend_limit`, `expires_in`, and `gno_call` supports `identity="session"`. Keep `gnokey` + txlink fallback for non-session clients. | **CLOSED** |
+| **GATE-M0-2** | Can host realm store & call third-party `Widget` interface values safely (interrealm v2)? | **YES (verified via `gno test` spike).** Host stores `croftkit.Widget` and calls `Render(ctx)` with plain values only (no `cur realm`). Community widgets are additionally wrapped in `sanitize.Block` + `foreign.ForeignWithLabel` (`<gno-foreign>`). | **CLOSED** |
+| **GATE-M0-3** | How long does `gpao` package approval take on Onyx? | `code_submission_policy="inert"` confirmed (`gpao` is an automated off-chain oracle). Exact latency test pending Onyx deployer key / `<ns>` confirmation. | **PENDING (live tx)** |
+| **GATE-M0-4** | Can `txlink` / `$help` attach `-send` coins for Tip Jar buttons? | **YES.** `p/moul/txlink/v0` natively supports `.SetSend("1000000ugnot")` (`.send` param on `$help`). Pair with `<gno-button>` for clean UX. | **CLOSED** |
+| **GATE-M0-5** | Does `r/sys/names` / `r/sys/namereg` expose a realm-callable ownership check? | **YES.** Use `gno.land/r/sys/names.IsAuthorizedAddressForNamespace(caller, handle)` in `Claim(cur, handle)`. | **CLOSED** |

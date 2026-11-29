@@ -6,10 +6,11 @@ This file defines non-negotiable rules for every AI agent working on **Croft**. 
 
 ## 1. Git & Branching Rules (Hard Rules)
 
-1. **Rule 1 — Orchestrator-Only `main` Push:**
-   - **Only an Orchestrator may push directly to `main`** (in both `deyoungjohn/croft` and `deyoungjohn/croft-lab`).
-   - All other agents (feature, test, research, or specialist agents) **MUST** create a dedicated branch (e.g. `feat/<topic>`, `fix/<topic>`, `spike/<topic>`, `docs/<topic>`), push to that branch, and open a Pull Request to be reviewed and merged by an Orchestrator.
-   - Never force-push `main`. Never rewrite published history on `main`.
+1. **Rule 1 — Orchestrator-Only `main` Push (Public Code Repo):**
+   - In **`deyoungjohn/croft`** (public production code repo), **only an Orchestrator may push directly to `main`**.
+   - All other agents (feature, test, research, or specialist agents) working on `deyoungjohn/croft` **MUST** create a dedicated branch (e.g. `feat/<topic>`, `fix/<topic>`, `spike/<topic>`, `docs/<topic>`), push to that branch, and open a Pull Request to be reviewed and merged by an Orchestrator.
+   - In **`deyoungjohn/croft-lab`** (private docs repo, no CI), any agent may push directly to `main` (e.g. updating `MEMORY.md`, `FRICTION_LOG.md`, handoffs, or prompts). Always `git pull --rebase` before pushing.
+   - Never force-push `main`. Never rewrite published history on `main` in either repo.
 
 2. **Dual-Orchestrator Model:**
    - Croft is governed by two orchestrators:
