@@ -67,3 +67,19 @@ This log records every bug, failed assumption, Gno/Onyx quirk, or tooling snag e
 - **Root Cause:** In Gno, a panic that crosses a realm boundary becomes an *abort* (transaction rollback), which `recover()` does not intercept; Gno's built-in `revive(fn)` (or `uassert.Aborts*`) intercepts cross-realm aborts.
 - **Fix / Workaround:** Use `revive(fn)` in `assertPanics` helpers across all realm tests.
 - **Prevention:** Standardize on `revive(fn)` for every crossing-function panic test in M1–M4.
+
+### FL-007 — `sort.Slice` is not in Gno's `sort` stdlib
+- **Date:** 2026-11-29
+- **Phase / Area:** M2 / `tipjar/v0`
+- **Symptom / Wrong Assumption:** Used `sort.Slice` to sort top tippers; failed with `undefined: sort.Slice`.
+- **Root Cause:** Gno's `sort` stdlib omits reflection-based `sort.Slice` (only `sort.Sort(sort.Interface)` and typed helpers exist).
+- **Fix / Workaround:** Used a compact inline insertion sort (no `sort` import needed, lower gas).
+- **Prevention:** Use `sort.Interface` or inline sort for small slices in Gno packages.
+
+### FL-008 — `BankerTypeOriginSend` checks `ctx.OriginSendRecipient`, which `testing.SetOriginSend` does not set
+- **Date:** 2026-11-29
+- **Phase / Area:** M2 / `tipjar/v0`
+- **Symptom / Wrong Assumption:** `banker.NewBanker(banker.BankerTypeOriginSend, cur).SendCoins(...)` panicked in `gno test` with `cannot send from "<realm>": it did not receive the origin send of this message`.
+- **Root Cause:** `gnovm/stdlibs/chain/banker/banker.go:83` checks `from != ctx.OriginSendRecipient`, which is populated by `MsgCall` on a chain node but not by `testing.SetOriginSend`.
+- **Fix / Workaround:** Use `banker.NewBanker(banker.BankerTypeRealmSend, cur)` paired with `runtime.AssertOriginCall()` + `cur.Previous().IsUserCall()` + immediate forwarding of exact `unsafe.OriginSend()` (matching `r/gnoland/wugnot` and Blueprint §6.4).
+- **Prevention:** Verified in `tipjar_test.gno` (`TestTipForwardsAndHoldsNothing`) and local `gnodev`.

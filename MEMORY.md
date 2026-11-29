@@ -8,7 +8,7 @@ This is the shared, persistent log of project state, build decisions, changes, u
 
 - **Project:** Croft — On-chain personal homepages with untrusted third-party widgets on Gno.land (Gnome Tavern Hackathon)
 - **Deadline:** 18 Dec 2026, 01:00 UTC (target submission: 17 Dec 2026)
-- **Current Phase:** Phase 2 (M1 Kit + Host) **COMPLETE** → Next: Phase 3 (M2 Stateful Widgets)
+- **Current Phase:** Phase 3 (M2 Stateful Widgets) **COMPLETE** → Next: Phase 4 (M3 Builder + Plugins + Metrics)
 - **Active Orchestrator:** Cloud Orchestrator (Antigravity); Local Orchestrator not yet onboarded
 - **Public Code Repo:** `deyoungjohn/croft` (`/home/antigravity/deyoungjohn/croft`)
 - **Private Lab Repo:** `deyoungjohn/croft-lab` (`/home/antigravity/deyoungjohn/croft-lab`)
@@ -65,6 +65,14 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
 ---
 
 ## 5. Chronological Change Log
+
+### 2026-11-29 — M2 Complete: Stateful Widget Realms (`guestbook`, `tipjar`, `feed`) & Local `gnodev` Verified (Cloud Orchestrator)
+- Built `gno/r/guestbook/v0`: `Sign`, `Retract` (signer deposit refund), `Hide` (no delete), `Purge` (delayed cleanup), rate limiting, widget adapter, and 5 tests (`T2`, `T3` `TestGuestbookButtonForgeryEscaped`, `T8` `TestSignRateLimited`, `T10` `TestHideKeepsEntry` & `TestPurgeDelay`).
+- Built `gno/r/tipjar/v0`: strictly non-custodial `Tip` (two-guard `AssertOriginCall` + `IsUserCall` + `unsafe.OriginSend` + immediate forward via `BankerTypeRealmSend`, 0 balance retained), preset `<gno-button>`s with `.send`, top 5 tippers, latest 5 notes, and 3 tests (`T9` `TestTipForwardsAndHoldsNothing`, `T2`, `T3`).
+- Built `gno/r/feed/v0`: `Post` with automatic 50-post rolling pruning (refunding deposit to poster), latest 5 newest-first render, and 2 tests (`T2`, `T3`).
+- Wired all 3 adapters into `gno/r/croft/v0` (zero import cycles); updated `gnowork.toml` and `.github/workflows/test.yml` (28 tests green across 5 packages).
+- Verified end-to-end on local `gnodev` (per `DEC-004`, Onyx deploy deferred until pre-launch batch).
+- Logged `FL-007` (`sort.Slice` absent in Gno stdlib) and `FL-008` (`BankerTypeOriginSend` in `gno test`).
 
 ### 2026-11-29 — M1 Complete: `croftkit/v0`, `croft/v0` MVP, 18 Tests, CI & Local `gnodev` Verified (Cloud Orchestrator)
 - Built pure library `gno/p/croftkit/v0` (`widget.gno`, `theme.gno`, `safe.gno`, `croftfile.gno`, `links.gno`, `bio.gno`) + 10 unit/security tests (`T3` forgery corpus, `T4` `TestLinkSchemeRejected`, N/N+1 boundaries, round-trip, UTF-8 budget).
