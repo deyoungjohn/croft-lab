@@ -8,7 +8,7 @@ This is the shared, persistent log of project state, build decisions, changes, u
 
 - **Project:** Croft — On-chain personal homepages with untrusted third-party widgets on Gno.land (Gnome Tavern Hackathon)
 - **Deadline:** 18 Dec 2026, 01:00 UTC (target submission: 17 Dec 2026)
-- **Current Phase:** Phase 4 (M3 Builder + Plugins + Metrics) **COMPLETE** → Next: Phase 5 (M4 Agent + Composability)
+- **Current Phase:** Phase 5 (M4 Agent + Composability) **COMPLETE** → Next: Docs polish (M6 prep) & Onyx batch deploy (~2–3 days before deadline per DEC-004) + M5 Real Users
 - **Active Orchestrator:** Cloud Orchestrator (Antigravity); Local Orchestrator not yet onboarded
 - **Public Code Repo:** `deyoungjohn/croft` (`/home/antigravity/deyoungjohn/croft`)
 - **Private Lab Repo:** `deyoungjohn/croft-lab` (`/home/antigravity/deyoungjohn/croft-lab`)
@@ -65,6 +65,13 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
 ---
 
 ## 5. Chronological Change Log
+
+### 2026-11-29 — M4 Complete: Agent Skill, Mode B `home/v0`, Third-Party `dice/v0`, `deploy.sh` & `seed.sh` (Cloud Orchestrator)
+- Built third-party demo widget `gno/thirdparty/dice/v0` (`gno.land/r/nym-croft002/dice/v0`, kind `nym-croft002.roll`, deterministic block-height roll, `Register`, `dice_test.gno` verifying community `<gno-foreign>` sandbox, metrics, and admin promotion to `verified`).
+- Built Mode B graduated standalone homepage `gno/r/home/v0` (`gno.land/r/nym-croft001/home/v0`) composing `croftkit`, `feed`, `guestbook`, and `tipjar` directly in ~15 lines without importing host (`home_test.gno` green).
+- Built `agent/SKILL.md` (against verified `gnomcp` `v0.13.1` `gno_*` tools + `T12` prompt-injection rules), `agent/examples/{developer,minimal,community_dice}.croft`, and `agent/templates/home.gno.tmpl`.
+- Built `scripts/deploy.sh` (dependency-ordered Onyx batch deploy with `--confirm-onyx` guard and `gpao` polling; excludes `thirdparty/evil/v0`) and `scripts/seed.sh` (team demo pages marked via `AddTeamWallet`).
+- Extended `scripts/e2e.sh`, `gnowork.toml`, and `.github/workflows/test.yml` to all 8 packages — all 8 package test suites (37 tests) + `scripts/e2e.sh` green locally!
 
 ### 2026-11-29 — M3 Complete: Browser Builder, Plugin System, Hostile Fixture (`T1`–`T11` All Green), Metrics & `scripts/e2e.sh` (Cloud Orchestrator)
 - Built `gno/r/croft/v0/plugins.gno`: `RegisterKind` (deployed realm caller required, `<ns>.` prefix enforced, `Describe()` ≤120 B, starts at `community`), `SetTier`, `Disable` kill switch, `AddAdmin`, `AddTeamWallet`.
