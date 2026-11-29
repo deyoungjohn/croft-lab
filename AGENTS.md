@@ -41,6 +41,7 @@ This file defines non-negotiable rules for every AI agent working on **Croft**. 
 
 2. **Package & Import Discipline:**
    - Keep package count minimal and version every path (`/v0`) because Gno packages are immutable and require `gpao` approval.
+   - **Local-First Testing — No Early Onyx Deploys:** Never deploy production Croft `/v0` packages to Onyx until full local testing (`gno test` + local `gnodev` e2e) is complete. Because deployed Gno packages are immutable (and `gpao` activates in ~38s), all development and testing runs against `gno test` and local `gnodev` chains; Onyx deployment happens once in a clean batch ~2–3 days before the deadline (~14–15 Dec).
    - **No import cycles:** Stateful widget realms (`guestbook`, `tipjar`, `feed`) **NEVER** import the host realm (`r/<ns>/croft/v0`). The host imports widget adapters; widgets key state by owner `address`.
 
 3. **Security Invariants (Non-Negotiable):**

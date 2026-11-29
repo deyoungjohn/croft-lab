@@ -36,7 +36,14 @@ This document tracks orchestrator topology, handoff rules, and all orchestrator-
 - **Decided by:** Cloud Orchestrator
 - **Context:** Onyx RPC (`https://rpc.onyx.testnets.gno.land:443`) reports network `onyx-1`, node version `v1.0.0-rc.0` at block height `1506870+`. Latest `gnolang/gno` release tag is `v1.8.0` (published 2026-11-17).
 - **Decision:** Install `gno`, `gnokey`, and `gnodev` from `gnolang/gno` `v1.8.0` into the Cloud Orchestrator devbox, and keep a shallow checkout at `/home/antigravity/gno-src` so `examples/` and docs can be inspected directly for every `VERIFY` item. Verify exact Onyx package compatibility in M0.
-- **Status:** Active (pending M0 verification against live Onyx packages)
+- **Status:** Active (verified against live Onyx packages in M0)
+
+### DEC-004 — Local-First Testing & Deferred Onyx Deployment
+- **Date:** 2026-11-29
+- **Decided by:** User + Cloud Orchestrator
+- **Context:** Deployed Gno packages are immutable on-chain, and M0 (`V10`) proved `gpao` activates new packages on Onyx in ~38 seconds.
+- **Decision:** Do **not** deploy production Croft `/v0` packages to Onyx during M1–M4 development. Run all unit, security, and integration testing on `gno test` and local `gnodev` chains. Deploy the finalized `/v0` packages to Onyx once in a clean batch **2–3 days before the deadline** (~14–15 Dec), leaving time for live verification, M5 real-user onboarding, and M6 demo video recording.
+- **Status:** Active
 
 ---
 

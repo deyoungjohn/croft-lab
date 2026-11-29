@@ -30,6 +30,7 @@ This is the shared, persistent log of project state, build decisions, changes, u
 | DEC-001 | 2026-11-29 | Dual-repo split (`croft-lab` private, `croft` public) + Orchestrator-only `main` push on `croft` | Keeps internal coordination/prompts private and enforces PR review discipline on production code. |
 | DEC-002 | 2026-11-29 | Install `gnolang/gno` `v1.8.0` (`gno`, `gnokey`, `gnodev`) + shallow source checkout | Matches latest release for local testing and provides `examples/` for mandatory `VERIFY` checks. |
 | DEC-003 | 2026-11-29 | Use `<ns>=nym-croft001` & `<ns2>=nym-croft002`, direct `Widget` storage + `<gno-foreign>`, normal deploy cadence | `gpao` verified at 38s; Interrealm v2 `Widget` spike passed; all 5 M0 gates closed. |
+| DEC-004 | 2026-11-29 | Local-first testing only (`gno test` + `gnodev`); defer Onyx `/v0` deploy until 2–3 days before deadline | Deployed Gno packages are immutable; `gpao` is ~38s so we can deploy cleanly once all testing is complete. |
 
 *(See `Orchestrator.md` for full governance details and closed M0 decision gates.)*
 

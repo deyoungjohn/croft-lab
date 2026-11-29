@@ -114,7 +114,7 @@ Phase 0 (Setup)
 
 **Security Tests Covered:** `T3` (`TestGuestbookButtonForgeryEscaped`), `T8` (`TestSignRateLimited`), `T9` (`TestTipForwardsAndHoldsNothing`), `T10` (`TestHideKeepsEntry`, `TestPurgeDelay`).
 
-**Exit Criteria:** Security tests T1–T4 and T8–T10 green; `croftkit`, `croft`, `guestbook`, `tipjar`, `feed` deployed and live on Onyx.
+**Exit Criteria:** Security tests T1–T4 and T8–T10 green; `croftkit`, `croft`, `guestbook`, `tipjar`, `feed` verified end-to-end on local `gnodev`. *(Per `DEC-004`, Onyx deployment is deferred until all code & tests are finalized, ~2–3 days before the deadline.)*
 
 ---
 
@@ -154,16 +154,16 @@ Phase 0 (Setup)
    - `agent/templates/home.gno.tmpl` Mode B graduation template.
 2. **Mode B Graduated Realm (`gno/r/home/v0`):**
    - Team's own standalone homepage importing `croftkit` + `guestbook`, `tipjar`, `feed` adapters (~15-line composition).
-   - Deployed live on Onyx under `<ns>`.
+   - Verified on local `gnodev` (deployed to Onyx in the final batch ~2–3 days before deadline).
 3. **Third-Party Demo Widget (`gno/thirdparty/dice/v0`):**
-   - Kind `<ns2>.roll` (deterministic per block height, no randomness claims).
-   - Deployed live on Onyx from a **second namespace/key** (`<ns2>`) and registered with Croft.
+   - Kind `nym-croft002.roll` (deterministic per block height, no randomness claims).
+   - Verified on local `gnodev` from a separate key/namespace (`nym-croft002`) and registered with Croft.
 4. **Seed Script (`scripts/seed.sh`):**
    - Clearly labelled team demo pages (excluded from external retention metrics).
 
 **Security Tests Covered:** `T12` (prompt-injection skill rules + manual verification).
 
-**Exit Criteria:** Agent creates a page from a one-sentence prompt; `home/v0` and `dice/v0` live on Onyx and visible in `catalog`.
+**Exit Criteria:** Agent creates a page from a one-sentence prompt against local `gnodev`; `home/v0` and `dice/v0` verified end-to-end on local `gnodev`; **all `/v0` packages ready for single clean Onyx batch deployment (~2–3 days before deadline, per `DEC-004`)**.
 
 ---
 
