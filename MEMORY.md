@@ -8,7 +8,7 @@ This is the shared, persistent log of project state, build decisions, changes, u
 
 - **Project:** Croft — On-chain personal homepages with untrusted third-party widgets on Gno.land (Gnome Tavern Hackathon)
 - **Deadline:** 18 Dec 2026, 01:00 UTC (target submission: 17 Dec 2026)
-- **Current Phase:** Phase 1 (M0 Spikes & VERIFY) **COMPLETE** → Next: Phase 2 (M1 Kit + Host)
+- **Current Phase:** Phase 2 (M1 Kit + Host) **COMPLETE** → Next: Phase 3 (M2 Stateful Widgets)
 - **Active Orchestrator:** Cloud Orchestrator (Antigravity); Local Orchestrator not yet onboarded
 - **Public Code Repo:** `deyoungjohn/croft` (`/home/antigravity/deyoungjohn/croft`)
 - **Private Lab Repo:** `deyoungjohn/croft-lab` (`/home/antigravity/deyoungjohn/croft-lab`)
@@ -65,6 +65,13 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
 ---
 
 ## 5. Chronological Change Log
+
+### 2026-11-29 — M1 Complete: `croftkit/v0`, `croft/v0` MVP, 18 Tests, CI & Local `gnodev` Verified (Cloud Orchestrator)
+- Built pure library `gno/p/croftkit/v0` (`widget.gno`, `theme.gno`, `safe.gno`, `croftfile.gno`, `links.gno`, `bio.gno`) + 10 unit/security tests (`T3` forgery corpus, `T4` `TestLinkSchemeRejected`, N/N+1 boundaries, round-trip, UTF-8 budget).
+- Built host realm `gno/r/croft/v0` (`state.gno`, `croft.gno`, `render.gno`) with `Claim`, `ApplyCroftfile`, granular edits (`SetTitle`, `SetTheme`, `AddSlot`, `RemoveSlot`, `MoveSlot`, `SetHidden`), `Validate`, `Catalog`, `PageOf`, `Croftfile`, and `Render` (`""`, `<handle>`, `source:<handle>`) + 8 tests (`T1` `TestEditByStrangerPanics`, `T2` `TestRealmCallerRejected`, `T3` host forgery, `T11` `TestClaimRequiresNamespace`).
+- Verified live `ApplyCroftfile` + `Render` on local `gnodev` (`15.8M` gas, `5090 B` storage delta).
+- Added `.github/workflows/test.yml` running `gno test` against `gnolang/gno` `v1.8.0`.
+- Logged `FL-006` (`revive()` vs `recover()` for cross-realm aborts in `gno test`).
 
 ### 2026-11-29 — M0 Complete: Onyx Namespaces Registered & `gpao` Timed at 38s (Cloud Orchestrator)
 - Generated two testnet keys outside git (`~/.gnokey-croft`: `croft-deployer`, `croft-thirdparty`) and funded each with 50 GNOT via `https://faucet-agent.onyx.testnets.gno.land/fund`.

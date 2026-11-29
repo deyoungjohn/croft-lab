@@ -59,3 +59,11 @@ This log records every bug, failed assumption, Gno/Onyx quirk, or tooling snag e
 - **Root Cause:** In `gnoverse/gno-mcp` `v0.13.1`, all tools are prefixed with `gno_` (`gno_render`, `gno_eval`, `gno_read`, `gno_call`, `gno_session_propose`, `gno_session_revoke`, `gno_auth_status`).
 - **Fix / Workaround:** Author `agent/SKILL.md` strictly against the verified `gno_*` tool names and session args (`allow_paths`, `spend_limit`, `expires_in`, `master_address`, `identity="session"`).
 - **Prevention:** Recorded in `croft/docs/VERIFY.md` (`V9`).
+
+### FL-006 — Cross-realm panics in `gno test` require `revive()`, not `defer recover()`
+- **Date:** 2026-11-29
+- **Phase / Area:** M1 / Host realm tests
+- **Symptom / Wrong Assumption:** `defer recover()` did not catch panics raised inside crossing calls (`SetTitle(cross(cur), ...)`).
+- **Root Cause:** In Gno, a panic that crosses a realm boundary becomes an *abort* (transaction rollback), which `recover()` does not intercept; Gno's built-in `revive(fn)` (or `uassert.Aborts*`) intercepts cross-realm aborts.
+- **Fix / Workaround:** Use `revive(fn)` in `assertPanics` helpers across all realm tests.
+- **Prevention:** Standardize on `revive(fn)` for every crossing-function panic test in M1–M4.
