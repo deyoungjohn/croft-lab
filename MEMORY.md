@@ -8,7 +8,7 @@ This is the shared, persistent log of project state, build decisions, changes, u
 
 - **Project:** Croft — On-chain personal homepages with untrusted third-party widgets on Gno.land (Gnome Tavern Hackathon)
 - **Deadline:** 18 Dec 2026, 01:00 UTC (target submission: 17 Dec 2026)
-- **Current Phase:** Phase 3 (M2 Stateful Widgets) **COMPLETE** → Next: Phase 4 (M3 Builder + Plugins + Metrics)
+- **Current Phase:** Phase 4 (M3 Builder + Plugins + Metrics) **COMPLETE** → Next: Phase 5 (M4 Agent + Composability)
 - **Active Orchestrator:** Cloud Orchestrator (Antigravity); Local Orchestrator not yet onboarded
 - **Public Code Repo:** `deyoungjohn/croft` (`/home/antigravity/deyoungjohn/croft`)
 - **Private Lab Repo:** `deyoungjohn/croft-lab` (`/home/antigravity/deyoungjohn/croft-lab`)
@@ -65,6 +65,13 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
 ---
 
 ## 5. Chronological Change Log
+
+### 2026-11-29 — M3 Complete: Browser Builder, Plugin System, Hostile Fixture (`T1`–`T11` All Green), Metrics & `scripts/e2e.sh` (Cloud Orchestrator)
+- Built `gno/r/croft/v0/plugins.gno`: `RegisterKind` (deployed realm caller required, `<ns>.` prefix enforced, `Describe()` ≤120 B, starts at `community`), `SetTier`, `Disable` kill switch, `AddAdmin`, `AddTeamWallet`.
+- Built `gno/r/croft/v0/builder.gno`: first-class `:build`, `:edit:<handle>`, and `:catalog` routes using `<gno-button>` + `txlink`.
+- Built `gno/r/croft/v0/metrics.gno` + `docs/METRICS.md`: `:metrics` route + landing page live summary reading cross-realm `guestbook.Stats()`, `tipjar.Stats()`, `feed.Stats()`, excluding `admins`/`teamWallets` from external counters.
+- Built test-only hostile fixture `gno/thirdparty/evil/v0` (never deployed): `TestKindPrefixEnforced` (`T7`), `TestCommunityWidgetCannotEmitButton` (`T3`), `TestBudgetTruncates` (`T6`), `TestWidgetCannotMutateHost` (`T5`), `TestDisabledKindRendersPlaceholder` (`T6`).
+- Built `scripts/e2e.sh` (3 ephemeral keys on local `gnodev`: 3 pages, feed post, guestbook sign/retract, 1 GNOT tip, route assertions) — all 34 tests across 6 packages + `scripts/e2e.sh` green!
 
 ### 2026-11-29 — M2 Complete: Stateful Widget Realms (`guestbook`, `tipjar`, `feed`) & Local `gnodev` Verified (Cloud Orchestrator)
 - Built `gno/r/guestbook/v0`: `Sign`, `Retract` (signer deposit refund), `Hide` (no delete), `Purge` (delayed cleanup), rate limiting, widget adapter, and 5 tests (`T2`, `T3` `TestGuestbookButtonForgeryEscaped`, `T8` `TestSignRateLimited`, `T10` `TestHideKeepsEntry` & `TestPurgeDelay`).
