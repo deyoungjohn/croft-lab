@@ -8,7 +8,7 @@ This is the shared, persistent log of project state, build decisions, changes, u
 
 - **Project:** Croft — On-chain personal homepages with untrusted third-party widgets on Gno.land (Gnome Tavern Hackathon)
 - **Deadline:** 18 Dec 2026, 01:00 UTC (target submission: 17 Dec 2026)
-- **Current Phase:** Expansion Phase **E2 (Page types, tags, starter templates, 6 pure widgets, 10-page cap) COMPLETE** (46 tests across 8 packages + `e2e.sh` green) → Next: **E3 (`poll/v0` + `rsvp/v0` + `tipjar` goal mode)** per `DEC-006`. Onyx batch deploy ~14–15 Dec (`DEC-004`).
+- **Current Phase:** Expansion Phase **E3 (`poll/v0` + `rsvp/v0` + `tipjar/v0` Funding Goal mode, `T14`–`T16`) COMPLETE** (50 tests across 10 packages + `e2e.sh` green) → Next: **E4 (Directory `:dir`, tags, `agent/SKILL.md` update, visual polish)** per `DEC-006`. Onyx batch deploy ~14–15 Dec (`DEC-004`).
 - **Active Orchestrators:** Cloud Orchestrator (remote devbox) + Local Orchestrator (local Linux machine, onboarded 2026-11-30)
 - **Public Code Repo:** `deyoungjohn/croft` (`/home/antigravity/deyoungjohn/croft`)
 - **Private Lab Repo:** `deyoungjohn/croft-lab` (`/home/antigravity/deyoungjohn/croft-lab`)
@@ -48,6 +48,8 @@ This is the shared, persistent log of project state, build decisions, changes, u
 | `guestbook` | `gno.land/r/nym-croft001/guestbook/v0` | v0 | *Not deployed* | Pending |
 | `tipjar` | `gno.land/r/nym-croft001/tipjar/v0` | v0 | *Not deployed* | Pending |
 | `feed` | `gno.land/r/nym-croft001/feed/v0` | v0 | *Not deployed* | Pending |
+| `poll` | `gno.land/r/nym-croft001/poll/v0` | v0 | *Not deployed* | Pending |
+| `rsvp` | `gno.land/r/nym-croft001/rsvp/v0` | v0 | *Not deployed* | Pending |
 | `home` (Mode B) | `gno.land/r/nym-croft001/home/v0` | v0 | *Not deployed* | Pending |
 | `dice` (3rd-party) | `gno.land/r/nym-croft002/dice/v0` | v0 | *Not deployed* | Pending |
 
@@ -67,6 +69,13 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
 ---
 
 ## 5. Chronological Change Log
+
+### 2026-11-30 — E3 Complete: `poll/v0`, `rsvp/v0` & `tipjar/v0` Funding Goal Mode (`T14`–`T16`) (Local Orchestrator)
+- Built stateful widget realm `gno/r/poll/v0` (`gno.land/r/nym-croft001/poll/v0`, zero import cycles): page-scoped `(owner, pageID)` polls, 2–5 options, optional block-height deadline, strict 1-address-1-vote (`T14`), owner `Close`, Unicode bar charts + `<gno-button>` vote links, and 2 tests (`TestPollVoteStuffingAndDeadlineT14`, `TestPollCloseAndForgerySanitized`).
+- Built stateful widget realm `gno/r/rsvp/v0` (`gno.land/r/nym-croft001/rsvp/v0`, zero import cycles): page-scoped event RSVP with capacity cap (`T15`), deposit-fair attendee `Cancel`, owner `CheckIn`, attendee list + `<gno-button>` Join/Cancel links, and `TestRSVPCapacityCancelAndCheckInT15`.
+- Extended `gno/r/tipjar/v0` with Funding Goal / Campaign mode (`amounts=1,5,25 ; goal=100 ; label=Title`), Unicode progress bar, goal-reached celebration, strictly non-custodial zero-balance invariant (`T16`), and `TestTipjarFundingGoalModeT16`.
+- Wired `poll` and `rsvp` as `core` widgets in `croft/v0` (13 core widgets total), added live stats to `:metrics` and landing page, upgraded Event/Community/Campaign starter templates, and updated `gnowork.toml`, `.github/workflows/test.yml`, `scripts/deploy.sh`, and `scripts/e2e.sh`.
+- All 10 packages (50 tests) + local `gnodev` `scripts/e2e.sh` green!
 
 ### 2026-11-30 — E2 Complete: Page Types, Tags, Starter Templates, 6 Pure Widgets & 10-Page Cap (Local Orchestrator)
 - Bumped `MaxPagesPerOwner` from 5 to **10** in `gno/r/croft/v0/state.gno` (per user request).
