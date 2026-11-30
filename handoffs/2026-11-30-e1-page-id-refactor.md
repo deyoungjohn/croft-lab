@@ -1,9 +1,17 @@
 # Handoff / Ownership Claim — E1: Page-Scoped Identity, Multi-Page, Editors & Transfer
 
 - **Owner:** Local Orchestrator
-- **Status:** IN PROGRESS (started 2026-11-30)
+- **Status:** COMPLETE (2026-11-30)
 - **Decision:** `DEC-006` ([proposals/croft_expansion_proposal.md](../proposals/croft_expansion_proposal.md))
-- **Target Repo:** `deyoungjohn/croft` (`main`, starting from `aeff1fb`)
+- **Target Repo:** `deyoungjohn/croft` (`main`)
+
+## Verification
+- All 8 packages (43 unit & security tests, including `T1`–`T11` + `T13`) pass under `gno test`.
+- `scripts/e2e.sh` passes on local `gnodev` (multi-page `CreatePage`, `AddEditor`, editor `SetTitleFor`, `OfferTransfer`/`AcceptTransfer`, `PostPage`, `SignPage`/`RetractPage`, `TipPage`, Mode B `home/v0`, third-party `dice/v0`).
+- Logged `FL-009` in `FRICTION_LOG.md` (`runtime.AssertOriginCall()` frame-depth rule).
+
+## Next Step
+- Ready for **E2 (Page types, tags, 1-click starter templates, and pure widgets in `croftkit/v0`)**. Either orchestrator may claim E2 via a new handoff note.
 
 ## Scope (E1)
 1. **Page-scoped widget state (`(owner address, pageID string)`):**

@@ -8,7 +8,7 @@ This is the shared, persistent log of project state, build decisions, changes, u
 
 - **Project:** Croft — On-chain personal homepages with untrusted third-party widgets on Gno.land (Gnome Tavern Hackathon)
 - **Deadline:** 18 Dec 2026, 01:00 UTC (target submission: 17 Dec 2026)
-- **Current Phase:** Expansion Phase **E1 (Page-scoped ID + editors + transfer)** IN PROGRESS (Local Orchestrator) — per `DEC-006` (`proposals/croft_expansion_proposal.md`); M0–M4 baseline complete. Onyx batch deploy ~14–15 Dec (`DEC-004`).
+- **Current Phase:** Expansion Phase **E1 (Page-scoped ID + multi-page + editors + transfer) COMPLETE** (43 tests across 8 packages + `e2e.sh` green) → Next: **E2 (Page types, templates, pure widgets)** per `DEC-006`. Onyx batch deploy ~14–15 Dec (`DEC-004`).
 - **Active Orchestrators:** Cloud Orchestrator (remote devbox) + Local Orchestrator (local Linux machine, onboarded 2026-11-30)
 - **Public Code Repo:** `deyoungjohn/croft` (`/home/antigravity/deyoungjohn/croft`)
 - **Private Lab Repo:** `deyoungjohn/croft-lab` (`/home/antigravity/deyoungjohn/croft-lab`)
@@ -67,6 +67,13 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
 ---
 
 ## 5. Chronological Change Log
+
+### 2026-11-30 — E1 Complete: Page-Scoped Widget State, Multi-Page, Editors & Two-Step Transfer (Local Orchestrator)
+- Added `RenderCtx.PageID`, `croftkit.ScopeKey(owner, pageID)`, and `croftkit.ValidatePageID` in `gno/p/croftkit/v0`.
+- Refactored `guestbook/v0`, `tipjar/v0`, and `feed/v0` to key state by `(owner, pageID)` via `SignPage`/`RetractPage`/`HidePage`/`PurgePage`, `TipPage`, and `PostPage` while preserving zero import cycles and backward-compatible default-scope (`pageID == ""`) functions for Mode B `home/v0`.
+- Added multi-page (`CreatePage`, up to `MaxPagesPerOwner=5`, `PagesOf`), page-targeted edits (`*For`), co-editors (`AddEditor`/`RemoveEditor`/`IsEditor`, `T13` privilege-escalation protections), and two-step ownership transfer (`OfferTransfer`/`AcceptTransfer`) to `gno/r/croft/v0` + `:edit:<handle>` & `:build` UI.
+- Added 6 new tests (`TestMultiPageCreationAndLimit`, `TestEditorsAndPrivilegeEscalationT13`, `TestTwoStepOwnershipTransfer`, plus page-scoped isolation tests in `guestbook`, `tipjar`, and `feed`) and extended `scripts/e2e.sh` — all 8 packages (43 tests) + local `gnodev` `e2e.sh` green!
+- Logged `FL-009` (`runtime.AssertOriginCall()` must be invoked directly in exported crossing entrypoints, not inside an internal helper).
 
 ### 2026-11-30 — DEC-006 Approved: Croft Page Platform Expansion (`E1`–`E4`) (Local Orchestrator)
 - Merged Cloud + Local expansion proposals in `proposals/croft_expansion_proposal.md` (`808aee3`).

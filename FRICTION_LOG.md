@@ -83,3 +83,11 @@ This log records every bug, failed assumption, Gno/Onyx quirk, or tooling snag e
 - **Root Cause:** `gnovm/stdlibs/chain/banker/banker.go:83` checks `from != ctx.OriginSendRecipient`, which is populated by `MsgCall` on a chain node but not by `testing.SetOriginSend`.
 - **Fix / Workaround:** Use `banker.NewBanker(banker.BankerTypeRealmSend, cur)` paired with `runtime.AssertOriginCall()` + `cur.Previous().IsUserCall()` + immediate forwarding of exact `unsafe.OriginSend()` (matching `r/gnoland/wugnot` and Blueprint §6.4).
 - **Prevention:** Verified in `tipjar_test.gno` (`TestTipForwardsAndHoldsNothing`) and local `gnodev`.
+
+### FL-009 — `runtime.AssertOriginCall()` must be called directly in the exported crossing function, not in an internal helper
+- **Date:** 2026-11-30
+- **Phase / Area:** E1 / `tipjar/v0`
+- **Symptom / Wrong Assumption:** Refactored `Tip` and `TipPage` to delegate to an internal `tipPage(...)` helper that called `runtime.AssertOriginCall()`, which panicked with `invalid non-origin call`.
+- **Root Cause:** `runtime.AssertOriginCall()` inspects the immediate GnoVM call-frame depth; delegating through an internal helper adds a stack frame and triggers the non-origin guard.
+- **Fix / Workaround:** Call `runtime.AssertOriginCall()` and `cur.Previous().IsUserCall()` directly inside every exported crossing entrypoint (`Tip`, `TipPage`), then pass the verified `tipper` address into the shared internal helper.
+- **Prevention:** Always place `runtime.AssertOriginCall()` directly at the top of exported crossing functions in `tipjar`, `poll`, `rsvp`, and any future coin/origin-sensitive realms.
