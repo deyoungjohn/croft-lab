@@ -52,6 +52,17 @@ This document tracks orchestrator topology, handoff rules, and all orchestrator-
 - **Decision:** Dual-Orchestrator mode is now **ACTIVE**. Both Cloud Orchestrator and Local Orchestrator share orchestrator authority and must follow the Dual-Orchestrator Coordination Protocol (`git pull --rebase` before acting, claim ownership / write handoffs in `handoffs/` when transferring work, never force-push `main`).
 - **Status:** Active
 
+### DEC-006 — Expand Croft into an On-Chain Page Platform (`E1`–`E4`)
+- **Date:** 2026-11-30
+- **Decided by:** User + Cloud Orchestrator + Local Orchestrator
+- **Context:** M0–M4 completed ahead of schedule and no `/v0` packages are deployed to Onyx yet (`DEC-004`). Both orchestrators merged their expansion proposals in `proposals/croft_expansion_proposal.md`.
+- **Decision:** Execute the 4-phase expansion before `/v0` freeze (~12–13 Dec):
+  - **E1 (30 Nov–3 Dec):** Page-scoped identity (`(owner, pageID)` in stateful widgets, zero import cycles, Mode B intact), multi-page per owner (`<handle>` + `<handle>/<slug>`, capped at 5), Editors/co-owners, two-step ownership transfer (`OfferTransfer` → `AcceptTransfer`), and `T13` editor escalation test.
+  - **E2 (3–6 Dec):** Page types (`personal | project | event | community | campaign`), tags, 1-click starter templates in `:build`, and pure widgets in `croftkit/v0` (`hero`, `showcase`, `roadmap`, `faq`, `callout`, `code`).
+  - **E3 (6–10 Dec):** New stateful widget realms `poll/v0` (`T14`) and `rsvp/v0` (`T15`), plus Funding Goal mode in `tipjar/v0` (`T16`). Total package count: 8 → 10.
+  - **E4 (10–12 Dec):** Directory (`:dir`, `:dir/<type>`, tags, activity ranking), `agent/SKILL.md` multi-type templates, and `gnoweb` visual polish.
+- **Status:** Active (E1 kicked off by Local Orchestrator)
+
 ---
 
 ## 3. M0 Decision Gates (From Blueprint §10)
