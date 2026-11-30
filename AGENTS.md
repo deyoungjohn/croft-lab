@@ -15,9 +15,8 @@ This file defines non-negotiable rules for every AI agent working on **Croft**. 
 2. **Dual-Orchestrator Model:**
    - Croft is governed by two orchestrators:
      - **Cloud Orchestrator** (remote devbox / Antigravity) — **ACTIVE**
-     - **Local Orchestrator** (user's local machine) — **PENDING ONBOARDING**
-   - Until the Local Orchestrator is onboarded, the Cloud Orchestrator is the sole active orchestrator and may push to `main`.
-   - Once both orchestrators are active, they must follow the handoff protocol in [`Orchestrator.md`](Orchestrator.md) before pushing to `main` to prevent conflicting writes.
+     - **Local Orchestrator** (user's local machine / Antigravity) — **ACTIVE (Onboarded 2026-11-30)**
+   - Both orchestrators are active and must follow the handoff protocol in [`Orchestrator.md`](Orchestrator.md) before pushing to `main` to prevent conflicting writes.
 
 ---
 

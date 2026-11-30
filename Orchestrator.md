@@ -8,8 +8,8 @@ This document tracks orchestrator topology, handoff rules, and all orchestrator-
 
 | Role | Agent / Environment | Status | Authority |
 |---|---|---|---|
-| **Cloud Orchestrator** | Antigravity (remote Linux devbox) | **ACTIVE (Sole Orchestrator)** | Push to `main`, merge PRs, manage workspace & CI, coordinate subagents |
-| **Local Orchestrator** | Local machine agent (TBD) | **NOT YET ONBOARDED** | Will share orchestrator authority once onboarded (e.g. local Adena/browser testing, local keys/signing, demo recording) |
+| **Cloud Orchestrator** | Antigravity (remote Linux devbox) | **ACTIVE** | Push to `main`, merge PRs, manage workspace & CI, coordinate subagents |
+| **Local Orchestrator** | Antigravity (user's local Linux machine) | **ACTIVE (Onboarded 2026-11-30)** | Shared orchestrator authority: push to `main`, merge PRs, local Adena/browser testing, local keys/signing, demo recording, product/architecture direction |
 
 ### Dual-Orchestrator Coordination Protocol (When Both Are Active)
 1. **Pull before acting:** Always `git pull --rebase` in both `croft` and `croft-lab` before starting a work block.
@@ -43,6 +43,13 @@ This document tracks orchestrator topology, handoff rules, and all orchestrator-
 - **Decided by:** User + Cloud Orchestrator
 - **Context:** Deployed Gno packages are immutable on-chain, and M0 (`V10`) proved `gpao` activates new packages on Onyx in ~38 seconds.
 - **Decision:** Do **not** deploy production Croft `/v0` packages to Onyx during M1–M4 development. Run all unit, security, and integration testing on `gno test` and local `gnodev` chains. Deploy the finalized `/v0` packages to Onyx once in a clean batch **2–3 days before the deadline** (~14–15 Dec), leaving time for live verification, M5 real-user onboarding, and M6 demo video recording.
+- **Status:** Active
+
+### DEC-005 — Local Orchestrator Onboarded (Dual-Orchestrator Active)
+- **Date:** 2026-11-30
+- **Decided by:** User + Local Orchestrator
+- **Context:** The user onboarded the Local Orchestrator on their local Linux workspace (`/home/dell/Projects/croft-lab`).
+- **Decision:** Dual-Orchestrator mode is now **ACTIVE**. Both Cloud Orchestrator and Local Orchestrator share orchestrator authority and must follow the Dual-Orchestrator Coordination Protocol (`git pull --rebase` before acting, claim ownership / write handoffs in `handoffs/` when transferring work, never force-push `main`).
 - **Status:** Active
 
 ---

@@ -9,7 +9,7 @@ This is the shared, persistent log of project state, build decisions, changes, u
 - **Project:** Croft — On-chain personal homepages with untrusted third-party widgets on Gno.land (Gnome Tavern Hackathon)
 - **Deadline:** 18 Dec 2026, 01:00 UTC (target submission: 17 Dec 2026)
 - **Current Phase:** Phase 5 (M4 Agent + Composability) **COMPLETE** → Next: Docs polish (M6 prep) & Onyx batch deploy (~2–3 days before deadline per DEC-004) + M5 Real Users
-- **Active Orchestrator:** Cloud Orchestrator (Antigravity); Local Orchestrator not yet onboarded
+- **Active Orchestrators:** Cloud Orchestrator (remote devbox) + Local Orchestrator (local Linux machine, onboarded 2026-11-30)
 - **Public Code Repo:** `deyoungjohn/croft` (`/home/antigravity/deyoungjohn/croft`)
 - **Private Lab Repo:** `deyoungjohn/croft-lab` (`/home/antigravity/deyoungjohn/croft-lab`)
 - **Target Testnet:** Onyx (`onyx-1`)
@@ -31,6 +31,7 @@ This is the shared, persistent log of project state, build decisions, changes, u
 | DEC-002 | 2026-11-29 | Install `gnolang/gno` `v1.8.0` (`gno`, `gnokey`, `gnodev`) + shallow source checkout | Matches latest release for local testing and provides `examples/` for mandatory `VERIFY` checks. |
 | DEC-003 | 2026-11-29 | Use `<ns>=nym-croft001` & `<ns2>=nym-croft002`, direct `Widget` storage + `<gno-foreign>`, normal deploy cadence | `gpao` verified at 38s; Interrealm v2 `Widget` spike passed; all 5 M0 gates closed. |
 | DEC-004 | 2026-11-29 | Local-first testing only (`gno test` + `gnodev`); defer Onyx `/v0` deploy until 2–3 days before deadline | Deployed Gno packages are immutable; `gpao` is ~38s so we can deploy cleanly once all testing is complete. |
+| DEC-005 | 2026-11-30 | Onboard Local Orchestrator (Dual-Orchestrator mode active) | Enables local Adena/browser QA, demo recording, and parallel product expansion alongside Cloud Orchestrator. |
 
 *(See `Orchestrator.md` for full governance details and closed M0 decision gates.)*
 
@@ -65,6 +66,9 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
 ---
 
 ## 5. Chronological Change Log
+
+### 2026-11-30 — Local Orchestrator Onboarded (Local Orchestrator)
+- Onboarded Local Orchestrator (`/home/dell/Projects/croft-lab`) and activated Dual-Orchestrator mode (`DEC-005` in `Orchestrator.md`, updated `AGENTS.md` and `MEMORY.md`).
 
 ### 2026-11-29 — M4 Complete: Agent Skill, Mode B `home/v0`, Third-Party `dice/v0`, `deploy.sh` & `seed.sh` (Cloud Orchestrator)
 - Built third-party demo widget `gno/thirdparty/dice/v0` (`gno.land/r/nym-croft002/dice/v0`, kind `nym-croft002.roll`, deterministic block-height roll, `Register`, `dice_test.gno` verifying community `<gno-foreign>` sandbox, metrics, and admin promotion to `verified`).
