@@ -8,7 +8,7 @@ This is the shared, persistent log of project state, build decisions, changes, u
 
 - **Project:** Croft — On-chain personal homepages with untrusted third-party widgets on Gno.land (Gnome Tavern Hackathon)
 - **Deadline:** 18 Dec 2026, 01:00 UTC (target submission: 17 Dec 2026)
-- **Current Phase:** Expansion Phase **E1 (Page-scoped ID + multi-page + editors + transfer) COMPLETE** (43 tests across 8 packages + `e2e.sh` green) → Next: **E2 (Page types, templates, pure widgets)** per `DEC-006`. Onyx batch deploy ~14–15 Dec (`DEC-004`).
+- **Current Phase:** Expansion Phase **E2 (Page types, tags, starter templates, 6 pure widgets, 10-page cap) COMPLETE** (46 tests across 8 packages + `e2e.sh` green) → Next: **E3 (`poll/v0` + `rsvp/v0` + `tipjar` goal mode)** per `DEC-006`. Onyx batch deploy ~14–15 Dec (`DEC-004`).
 - **Active Orchestrators:** Cloud Orchestrator (remote devbox) + Local Orchestrator (local Linux machine, onboarded 2026-11-30)
 - **Public Code Repo:** `deyoungjohn/croft` (`/home/antigravity/deyoungjohn/croft`)
 - **Private Lab Repo:** `deyoungjohn/croft-lab` (`/home/antigravity/deyoungjohn/croft-lab`)
@@ -67,6 +67,14 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
 ---
 
 ## 5. Chronological Change Log
+
+### 2026-11-30 — E2 Complete: Page Types, Tags, Starter Templates, 6 Pure Widgets & 10-Page Cap (Local Orchestrator)
+- Bumped `MaxPagesPerOwner` from 5 to **10** in `gno/r/croft/v0/state.gno` (per user request).
+- Added `gno/p/croftkit/v0/pagetype.gno`: 5 page types (`personal`, `project`, `event`, `community`, `campaign`), `tags:` parsing/validation (≤5 tags), and 5 1-click starter Croftfile templates (`StarterTemplate`).
+- Extended `croftkit.Parse`/`Format` with optional `type:` and `tags:` (round-trip preserved).
+- Added 6 pure core widgets in `gno/p/croftkit/v0/pure_widgets.gno` (zero extra `gpao` packages): `hero`, `showcase` (supports `https://` and safe `/r/`/`/p/` realm paths without `$help`), `roadmap`, `faq`, `callout`, `code` — all strictly sanitized against `<gno-button>`, `$help`, and dangerous URL schemes.
+- Wired `Page.Type`, `Page.Tags`, `SetTypeFor`, `SetTagsFor`, Quick Start starter templates in `:build`, and all 6 new core widgets into `gno/r/croft/v0` (11 core widgets total).
+- Added 3 new test suites (`TestPageTypeTagsAndStarterTemplates`, `TestPureWidgetsHappyPathAndSecurity`, `TestE2PageTypesTagsTemplatesAndPureWidgets`) — all 8 packages (46 tests) + local `gnodev` `e2e.sh` green!
 
 ### 2026-11-30 — E1 Complete: Page-Scoped Widget State, Multi-Page, Editors & Two-Step Transfer (Local Orchestrator)
 - Added `RenderCtx.PageID`, `croftkit.ScopeKey(owner, pageID)`, and `croftkit.ValidatePageID` in `gno/p/croftkit/v0`.

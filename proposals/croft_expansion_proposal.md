@@ -15,7 +15,7 @@
 
 | Change | What It Means | Architectural Detail & Cost |
 |---|---|---|
-| **Pages, not just people** | `Page{ID, Type, Owner, Editors, Slug, Tags}`. One owner can create a primary page (`croft:alice`) plus named sub-pages (`croft:alice/hackathon`, `croft:alice/gnoswap-lite`), capped (e.g., 5 pages per address) to prevent spam. | Refactor `croft/v0` + widget realms before Onyx deploy. |
+| **Pages, not just people** | `Page{ID, Type, Owner, Editors, Slug, Tags}`. One owner can create a primary page (`croft:alice`) plus named sub-pages (`croft:alice/hackathon`, `croft:alice/gnoswap-lite`), capped at **10 pages per address** to prevent spam. | Refactor `croft/v0` + widget realms before Onyx deploy. |
 | **Page-scoped widget state (zero import cycles)** | Stateful widgets key state by `(owner address, pageID string)` (where `pageID == ""` is the default/Mode B standalone page and `pageID == slug` is a Croft page). | **Resolves multi-page + Mode B cleanly:** widgets still never import host, owner auth (`Hide`/`Purge`/`Post`/`Close`/`CheckIn`) and non-custodial `tipjar` forwarding to `owner` remain 100% self-contained and unspoofable, and Mode B `home/v0` works out of the box. |
 | **Page types + 1-click templates** | Croftfile adds optional `type:` (`personal \| project \| event \| community \| campaign`) and `tags:` (≤5). `:build` offers 1-click **Starter Templates** pre-filling a Croftfile for each type, plus **"Fork this page"** on `:source:<slug>`. | Pure data in `croftkit/v0` + builder UI in `croft/v0`. |
 | **Editors / co-owners** | Owner can add/remove editor addresses who can update content/slots but cannot transfer ownership, manage editors, or delete the page. Unlocks team & community pages. | Small, owner-gated in `croft/v0`. |
