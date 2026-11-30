@@ -8,7 +8,7 @@ This is the shared, persistent log of project state, build decisions, changes, u
 
 - **Project:** Croft — On-chain personal homepages with untrusted third-party widgets on Gno.land (Gnome Tavern Hackathon)
 - **Deadline:** 18 Dec 2026, 01:00 UTC (target submission: 17 Dec 2026)
-- **Current Phase:** Expansion Phase **E3 (`poll/v0` + `rsvp/v0` + `tipjar/v0` Funding Goal mode, `T14`–`T16`) COMPLETE** (50 tests across 10 packages + `e2e.sh` green) → Next: **E4 (Directory `:dir`, tags, `agent/SKILL.md` update, visual polish)** per `DEC-006`. Onyx batch deploy ~14–15 Dec (`DEC-004`).
+- **Current Phase:** **Expansion E1–E4 COMPLETE** (51 tests across 10 packages + `e2e.sh` green; `/v0` feature-complete!) → Next: **M6 Docs (`ARCHITECTURE.md`, `SECURITY.md`, `DEMO.md`, full `README.md`)** + local browser/Adena QA → **Onyx batch deploy (~14–15 Dec per DEC-004)** + **M5 Real Users & Demo Video**.
 - **Active Orchestrators:** Cloud Orchestrator (remote devbox) + Local Orchestrator (local Linux machine, onboarded 2026-11-30)
 - **Public Code Repo:** `deyoungjohn/croft` (`/home/antigravity/deyoungjohn/croft`)
 - **Private Lab Repo:** `deyoungjohn/croft-lab` (`/home/antigravity/deyoungjohn/croft-lab`)
@@ -69,6 +69,14 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
 ---
 
 ## 5. Chronological Change Log
+
+### 2026-11-30 — E4 Complete: Directory (`:dir`), Tag & Type Filters, Activity Ranking, `SKILL.md` & Visual Polish (Local Orchestrator)
+- Built `gno/r/croft/v0/directory.gno` + wired `:dir`, `:dir/<type>`, `:dir/tag/<tag>`, and `:dir/active` (ranked by total non-owner visitor actions across guestbook, tipjar, poll, rsvp; team wallets excluded) into `render.gno`.
+- Added `tipjar.TipCountPage(owner, pageID) int` for exact per-page activity ranking.
+- Polished landing page (`""`) with `<gno-frame>` hero summary and category browse navigation.
+- Updated `agent/SKILL.md` for all 5 page types, multi-page (up to 10), editors, ownership transfer, all 13 core widgets, and one-prompt event/project/campaign creation while preserving `T12` prompt-injection guardrails.
+- Added `agent/examples/{project_hub,event_meetup,campaign_grant}.croft`.
+- Added `TestE4DirectoryFilteringTagsAndActivityRanking` and extended `scripts/e2e.sh` (`:dir` + `:dir/active` asserting `4 actions`) — all 10 packages (51 tests) + local `gnodev` `e2e.sh` green! **All `DEC-006` expansion phases (`E1`–`E4`) are now complete.**
 
 ### 2026-11-30 — E3 Complete: `poll/v0`, `rsvp/v0` & `tipjar/v0` Funding Goal Mode (`T14`–`T16`) (Local Orchestrator)
 - Built stateful widget realm `gno/r/poll/v0` (`gno.land/r/nym-croft001/poll/v0`, zero import cycles): page-scoped `(owner, pageID)` polls, 2–5 options, optional block-height deadline, strict 1-address-1-vote (`T14`), owner `Close`, Unicode bar charts + `<gno-button>` vote links, and 2 tests (`TestPollVoteStuffingAndDeadlineT14`, `TestPollCloseAndForgerySanitized`).
