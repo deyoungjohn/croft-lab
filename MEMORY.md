@@ -70,6 +70,15 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
 
 ## 5. Chronological Change Log
 
+### 2026-12-02 — UI & Templates Upgrade: Portfolio, Fundraising Split, Compact Event Countdown, 3 Project Templates, Styles & Timeline UTC (Local Orchestrator)
+- Replaced `personal` with editorial 2-column **`portfolio`** page type (`personal` kept as alias); added `experience` and `services` pure widgets, 2-column `<gno-columns>` Hero & Selected Works cards, and faint `---` section dividers between slots.
+- Added user-selectable **`buttons: filled | outline`** and **`cards: cards | compact`** style options in Croftfile (`Parse`/`Format`), `croft/v0.SetStyleFor`, `:edit:<handle>`, and widget renderers.
+- Upgraded `feed/v0` to X-style **Timeline** cards with UTC timestamps (`time.Now().Unix()`), removing `block #N` and `Post #N · On-chain`.
+- Rebuilt `tipjar/v0` Funding Goal mode as a 2-column split card (`Fuel the Change`, preset buttons + Custom Amount, retaining Top Tippers & Recent Tips side-by-side).
+- Rebuilt `rsvp/v0` as a compact 2-column event RSVP card with optional on-render UTC countdown (`SetStartTime`).
+- Wired all 3 project page templates from `UI/ref/` (`technical`, `creative`, `research`) into `croftkit.ProjectStarterTemplate` and `:build`.
+- Fixed Poll vote button escaping (`safeButtonAttr`), Callout inline icon alignment, and Directory `:dir` Contents TOC (`## Pages`, `## Tags`).
+
 ### 2026-11-30 — E4 Complete: Directory (`:dir`), Tag & Type Filters, Activity Ranking, `SKILL.md` & Visual Polish (Local Orchestrator)
 - Built `gno/r/croft/v0/directory.gno` + wired `:dir`, `:dir/<type>`, `:dir/tag/<tag>`, and `:dir/active` (ranked by total non-owner visitor actions across guestbook, tipjar, poll, rsvp; team wallets excluded) into `render.gno`.
 - Added `tipjar.TipCountPage(owner, pageID) int` for exact per-page activity ranking.
