@@ -70,6 +70,12 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
 
 ## 5. Chronological Change Log
 
+### 2026-12-02 — Community X-Feed, Timeline Likes/Replies, UI Privacy (`JoinPrivate`/`TipPrivate`), `ScheduleWidget` & `https://` Images (Local Orchestrator)
+- Upgraded `gno/r/feed/v0` with on-chain ❤️ `Like` (1/address/post), 💬 `Reply` (<=200B), and multi-member **Community Feed** (`SetCommunityMode`, admin `AddMember`/`RemoveMember`, `PostAsMember`), plus `EngagementStats()` wired into `croft/v0` `:metrics`.
+- Added optional `https://` cover/thumbnail image support (`img=https://...`) to `HeroWidget` and `ShowcaseWidget` in `croftkit/v0` (verified against `gnoweb` `ext_imgvalidator.go`).
+- Added dedicated `ScheduleWidget` (`schedule`) so Event pages render `### Event Schedule` & `### Passes & Tracks` instead of `Working Experience`.
+- Added UI display privacy: `rsvp.JoinPrivate` (hides address from rendered attendee list while counting toward seats) and `tipjar.TipPrivate` (excludes donor from public Top Tippers while incrementing campaign total & maintaining 0 custody), plus prefilled `1000000ugnot` on `Custom Amount` button to prevent `invalid coin expression` in Adena.
+
 ### 2026-12-02 — UI & Templates Upgrade: Portfolio, Fundraising Split, Compact Event Countdown, 3 Project Templates, Styles & Timeline UTC (Local Orchestrator)
 - Replaced `personal` with editorial 2-column **`portfolio`** page type (`personal` kept as alias); added `experience` and `services` pure widgets, 2-column `<gno-columns>` Hero & Selected Works cards, and faint `---` section dividers between slots.
 - Added user-selectable **`buttons: filled | outline`** and **`cards: cards | compact`** style options in Croftfile (`Parse`/`Format`), `croft/v0.SetStyleFor`, `:edit:<handle>`, and widget renderers.
