@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="cobalt"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atlas Sync — Project Page</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS — ONE WARM-RAG NEUTRAL RAMP + RARE ACCENT
+       4px spacing scale throughout (4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80)
+    ========================================================================= */
+    :root {
+      --bg: #f7f5f0;
+      --surface: #fdfcf9;
+      --subtle: #efece4;
+      --border: #dfdbd1;
+      --border-strong: #c4bfb3;
+
+      --text-primary: #1c1b18;
+      --text-secondary: #525049;
+      --text-muted: #78756c;
+
+      --accent: #1d4ed8;
+      --accent-ink: #ffffff;
+      --accent-tint: rgba(29, 78, 216, 0.08);
+
+      --ease: cubic-bezier(0.2, 0, 0, 1);
+      --dur: 160ms;
+
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+      --max-w: 1040px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #131311;
+      --surface: #1a1916;
+      --subtle: #22211d;
+      --border: #2c2b26;
+      --border-strong: #44423b;
+
+      --text-primary: #f0eee8;
+      --text-secondary: #a8a49b;
+      --text-muted: #7d7a71;
+    }
+
+    [data-accent="cobalt"]     { --accent: #1d4ed8; --accent-ink: #ffffff; --accent-tint: rgba(29, 78, 216, 0.08); }
+    [data-accent="forest"]     { --accent: #166534; --accent-ink: #ffffff; --accent-tint: rgba(22, 101, 52, 0.08); }
+    [data-accent="terracotta"] { --accent: #b44b22; --accent-ink: #ffffff; --accent-tint: rgba(180, 75, 34, 0.08); }
+    [data-accent="plum"]       { --accent: #6d28d9; --accent-ink: #ffffff; --accent-tint: rgba(109, 40, 217, 0.08); }
+    [data-accent="ink"]        { --accent: #1c1b18; --accent-ink: #f7f5f0; --accent-tint: rgba(28, 27, 24, 0.07); }
+
+    [data-theme="dark"][data-accent="cobalt"]     { --accent: #60a5fa; --accent-ink: #0f172a; --accent-tint: rgba(96, 165, 250, 0.14); }
+    [data-theme="dark"][data-accent="forest"]     { --accent: #4ade80; --accent-ink: #052e16; --accent-tint: rgba(74, 222, 128, 0.14); }
+    [data-theme="dark"][data-accent="terracotta"] { --accent: #fb923c; --accent-ink: #271005; --accent-tint: rgba(251, 146, 60, 0.14); }
+    [data-theme="dark"][data-accent="plum"]       { --accent: #c4b5fd; --accent-ink: #1e1033; --accent-tint: rgba(196, 181, 253, 0.14); }
+    [data-theme="dark"][data-accent="ink"]        { --accent: #f0eee8; --accent-ink: #131311; --accent-tint: rgba(240, 238, 232, 0.12); }
+
+    /* =========================================================================
+       BASE & RESET
+    ========================================================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text-primary); font-family: var(--font-sans); }
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    img, svg { display: block; max-width: 100%; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Consistent 16px Lucide-style stroke icons */
+    .ico {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* =========================================================================
+       SINGLE CALM HEADER (64px)
+    ========================================================================= */
+    .site-nav {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .nav-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      color: var(--text-secondary);
+      transition: color var(--dur) var(--ease);
+    }
+
+    .nav-links a:hover { color: var(--text-primary); }
+
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+    }
+
+    .icon-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      background: var(--subtle);
+    }
+
+    /* =========================================================================
+       HERO — MONOGRAPH OPENING
+    ========================================================================= */
+    .hero {
+      padding: 64px 0 48px;
+    }
+
+    .hero-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .kicker-sep {
+      width: 1px;
+      height: 12px;
+      background: var(--border-strong);
+    }
+
+    .status-text {
+      border: none;
+      background: transparent;
+      padding: 0;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: default;
+    }
+
+    body.edit-mode .status-text {
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-style: dashed;
+      text-underline-offset: 4px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      max-width: 18ch;
+      margin-bottom: 20px;
+      color: var(--text-primary);
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 60ch;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 48px;
+    }
+
+    /* Primary action carries the rare accent */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 20px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid var(--accent);
+      transition: opacity var(--dur) var(--ease);
+    }
+
+    .btn-primary:hover { opacity: 0.9; }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid var(--border-strong);
+      transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+    }
+
+    .btn-secondary:hover { background: var(--subtle); }
+
+    /* Ledger Metadata Strip */
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+      padding: 20px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 40px;
+    }
+
+    .meta-item-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .meta-item-value {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    /* 16:9 Focal Showcase Plate (Primary Visual Moment) */
+    .hero-media-wrap {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .hero-media-stage {
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-media-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-media-stage svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .media-toolbar {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: none;
+      gap: 8px;
+      z-index: 5;
+    }
+
+    .media-caption-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .media-index {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* =========================================================================
+       SECTIONS & HAIRLINE LEDGER STRUCTURE
+    ========================================================================= */
+    .page-section {
+      padding: 64px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .page-section.is-hidden { display: none; }
+
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .section-heading {
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 3vw, 34px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--text-primary);
+    }
+
+    .section-lead {
+      font-size: 15px;
+      color: var(--text-secondary);
+      max-width: 48ch;
+    }
+
+    /* METRICS — OPEN TYPOGRAPHIC LEDGER (NO BOXED CARDS) */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 32px;
+    }
+
+    .metric-cell {
+      padding-top: 16px;
+      border-top: 1px solid var(--border-strong);
+    }
+
+    .metric-val {
+      font-family: var(--font-serif);
+      font-size: clamp(30px, 3.4vw, 40px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-lbl {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .metric-note {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* OVERVIEW — EDITORIAL TWO-COLUMN SPLIT (NO BOXED CARDS) */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.4fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    .overview-aside {
+      position: sticky;
+      top: 32px;
+    }
+
+    .overview-aside .section-heading {
+      margin-bottom: 12px;
+    }
+
+    .tags-block {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .tags-title {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .tags-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 12px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .tag-remove {
+      display: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 0;
+      margin-left: 4px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tag-remove:hover { color: #b91c1c; }
+    body.edit-mode .tag-remove { display: inline-flex; }
+
+    .add-inline-btn {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 12px;
+      border-radius: 4px;
+      border: 1px dashed var(--border-strong);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    .add-inline-btn:hover { color: var(--text-primary); border-color: var(--text-primary); }
+
+    .narrative-stack {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .narrative-block {
+      padding: 24px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .narrative-block:first-child {
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .narrative-block h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .narrative-block p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.72;
+      max-width: 62ch;
+    }
+
+    /* HIGHLIGHTS / DELIVERABLES — 3-COLUMN RULED GRID */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px;
+    }
+
+    .highlight-item {
+      padding-top: 20px;
+      border-top: 1px solid var(--border-strong);
+    }
+
+    .highlight-index {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .highlight-item h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .highlight-item p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* TIMELINE — TABULAR LEDGER */
+    .timeline-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 128px minmax(0, 1fr) auto;
+      align-items: baseline;
+      gap: 24px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .timeline-date {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .timeline-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .timeline-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .timeline-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .milestone-state {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      cursor: default;
+    }
+
+    .milestone-state[data-status="active"] {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-tint);
+    }
+
+    body.edit-mode .milestone-state { cursor: pointer; }
+
+    /* TEAM & RESOURCES — TWO-COLUMN RULED LEDGERS */
+    .bottom-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 48px;
+    }
+
+    .ledger-col-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-strong);
+      margin-bottom: 8px;
+    }
+
+    .ledger-col-head h3 {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 400;
+    }
+
+    .ledger-count {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .team-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--subtle);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .team-name { font-size: 14px; font-weight: 500; color: var(--text-primary); }
+    .team-role { font-size: 13px; color: var(--text-muted); }
+
+    .resource-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      transition: color var(--dur) var(--ease);
+    }
+
+    .resource-row:hover .resource-title,
+    .resource-row:hover .ico {
+      color: var(--accent);
+    }
+
+    .resource-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: color var(--dur) var(--ease);
+    }
+
+    .resource-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      margin-top: 2px;
+    }
+
+    /* =========================================================================
+       FOOTER
+    ========================================================================= */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 80px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .back-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-secondary);
+      transition: color var(--dur) var(--ease);
+    }
+
+    .back-top:hover { color: var(--text-primary); }
+
+    /* =========================================================================
+       EDIT MODE CUES
+    ========================================================================= */
+    body.edit-mode [data-editable] {
+      outline: 1px dashed var(--border-strong);
+      outline-offset: 2px;
+      border-radius: 3px;
+      cursor: text;
+    }
+
+    body.edit-mode [data-editable]:focus {
+      outline: 2px solid var(--accent);
+      background: var(--surface);
+    }
+
+    .edit-only { display: none !important; }
+    body.edit-mode .edit-only { display: inline-flex !important; }
+    body.edit-mode .edit-only-block { display: flex !important; }
+
+    /* =========================================================================
+       SIGNATURE FLOATING STUDIO TRIGGER & PANEL (EXCLUDED ON EXPORT)
+    ========================================================================= */
+    .studio-dock {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .studio-popover {
+      width: 320px;
+      max-width: calc(100vw - 32px);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 12px 32px rgba(20, 19, 16, 0.14);
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .studio-popover.open { display: flex; }
+
+    .studio-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .studio-row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      height: 28px;
+      border-radius: 4px;
+      transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+    }
+
+    .segmented button.active {
+      background: var(--surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .swatch-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      padding: 0;
+      transition: border-color var(--dur) var(--ease);
+    }
+
+    .swatch.active {
+      border-color: var(--text-primary);
+      box-shadow: inset 0 0 0 2px var(--surface);
+    }
+
+    .section-checks {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .check-label input { accent-color: var(--accent); cursor: pointer; }
+
+    .studio-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .studio-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 500;
+      transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease);
+    }
+
+    .studio-btn:hover { background: var(--subtle); }
+
+    .studio-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-tint);
+    }
+
+    .studio-btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .studio-btn-accent:hover {
+      background: var(--accent);
+      opacity: 0.9;
+    }
+
+    .studio-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 4px 16px rgba(20, 19, 16, 0.1);
+      transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+    }
+
+    .studio-trigger:hover { background: var(--subtle); }
+    .studio-trigger.active { border-color: var(--accent); }
+
+    /* =========================================================================
+       MODAL & TOAST
+    ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(20, 19, 16, 0.48);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 24px;
+    }
+
+    .modal-card h3 {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+
+    .modal-card p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .modal-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .modal-field label { font-size: 12px; font-weight: 500; color: var(--text-secondary); }
+
+    .modal-field input, .modal-field select {
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text-primary);
+      font-size: 14px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 24px;
+      bottom: 24px;
+      z-index: 90;
+      padding: 12px 16px;
+      border-radius: 6px;
+      background: var(--text-primary);
+      color: var(--bg);
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur) var(--ease);
+    }
+
+    .toast.show { opacity: 1; }
+
+    /* =========================================================================
+       RESPONSIVE
+    ========================================================================= */
+    @media (max-width: 880px) {
+      .nav-links { display: none; }
+      .meta-strip, .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .overview-grid, .bottom-split, .highlights-grid { grid-template-columns: 1fr; }
+      .overview-aside { position: static; }
+    }
+
+    @media (max-width: 560px) {
+      .hero { padding: 40px 0 32px; }
+      .page-section { padding: 48px 0; }
+      .meta-strip, .metrics-grid { grid-template-columns: 1fr; gap: 16px; }
+      .timeline-row { grid-template-columns: 1fr; gap: 8px; }
+      .studio-dock { right: 16px; bottom: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- SINGLE CALM NAVIGATION BAR -->
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a href="#top" class="nav-brand">
+        <span class="brand-mark" id="nav-monogram">A</span>
+        <span id="nav-title" data-editable="">Atlas Sync</span>
+      </a>
+
+      <nav aria-label="Page sections">
+        <ul class="nav-links">
+          <li><a href="#sec-overview">Overview</a></li>
+          <li><a href="#sec-highlights">Deliverables</a></li>
+          <li><a href="#sec-timeline">Roadmap</a></li>
+          <li><a href="#sec-people">Credits &amp; Links</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="icon-btn" id="btn-theme" aria-label="Toggle light or dark theme" title="Toggle theme">
+        <svg id="theme-icon" class="ico" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-kicker">
+          <span id="hero-category" data-editable="">Developer Infrastructure</span>
+          <span class="kicker-sep" aria-hidden="true"></span>
+          <button type="button" class="status-text" id="hero-status" data-status="active" title="Click in Edit mode to cycle status">
+            <span id="hero-status-text">Active, v1.4</span>
+          </button>
+        </div>
+
+        <h1 class="hero-title" id="hero-title" data-editable="">Local-first state sync for offline-ready web apps.</h1>
+        <p class="hero-subtitle" id="hero-subtitle" data-editable="">Atlas keeps reads and writes local in IndexedDB and merges changes back to your existing Postgres database once connectivity returns.</p>
+
+        <div class="hero-actions">
+          <a href="#sec-people" class="btn-primary">
+            <span id="cta-primary" data-editable="">Explore Live Demo</span>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+          </a>
+          <a href="#sec-overview" class="btn-secondary">
+            <span id="cta-secondary" data-editable="">Read Documentation</span>
+          </a>
+        </div>
+
+        <div class="meta-strip" id="meta-strip">
+            <div>
+              <div class="meta-item-label" data-editable="">Maintainer</div>
+              <div class="meta-item-value" data-editable="">Core Systems Team</div>
+            </div>
+            <div>
+              <div class="meta-item-label" data-editable="">Timeline</div>
+              <div class="meta-item-value" data-editable="">2025 – Present</div>
+            </div>
+            <div>
+              <div class="meta-item-label" data-editable="">License</div>
+              <div class="meta-item-value" data-editable="">MIT Open Source</div>
+            </div>
+            <div>
+              <div class="meta-item-label" data-editable="">Targets</div>
+              <div class="meta-item-value" data-editable="">Web, iOS, Node.js</div>
+            </div></div>
+
+        <!-- FOCAL 16:9 SHOWCASE PLATE -->
+        <figure class="hero-media-wrap">
+          
+          <div class="hero-media-stage" id="hero-media-stage">
+          <svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Atlas Sync technical schematic">
+            <rect width="960" height="540" fill="var(--surface)"></rect>
+            <rect x="48" y="48" width="864" height="444" fill="none" stroke="var(--border)" stroke-width="1"></rect>
+            <!-- Technical header rule -->
+            <text x="88" y="92" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="11">SYSTEM SPECIFICATION / REPLICATION TOPOLOGY</text>
+            <line x1="88" y1="108" x2="872" y2="108" stroke="var(--border)" stroke-width="1"></line>
+
+            <!-- Three clean architectural columns -->
+            <rect x="88" y="156" width="216" height="248" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1"></rect>
+            <text x="112" y="192" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="11">01 / CLIENT</text>
+            <text x="112" y="228" fill="var(--text-primary)" font-family="Newsreader, Georgia, serif" font-size="24">Local Store</text>
+            <line x1="112" y1="248" x2="280" y2="248" stroke="var(--border)" stroke-width="1"></line>
+            <text x="112" y="280" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="11">IndexedDB cache</text>
+            <text x="112" y="308" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="11">14ms median write</text>
+            <text x="112" y="336" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="11">Offline queue: ready</text>
+
+            <rect x="372" y="156" width="216" height="248" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"></rect>
+            <text x="396" y="192" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="11">02 / ENGINE</text>
+            <text x="396" y="228" fill="var(--text-primary)" font-family="Newsreader, Georgia, serif" font-size="24">Delta Merge</text>
+            <line x1="396" y1="248" x2="564" y2="248" stroke="var(--border)" stroke-width="1"></line>
+            <text x="396" y="280" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="11">Field-level HLC</text>
+            <text x="396" y="308" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="11">Compressed diffs</text>
+            <text x="396" y="336" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="11">Deterministic state</text>
+
+            <rect x="656" y="156" width="216" height="248" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1"></rect>
+            <text x="680" y="192" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="11">03 / ORIGIN</text>
+            <text x="680" y="228" fill="var(--text-primary)" font-family="Newsreader, Georgia, serif" font-size="24">Postgres</text>
+            <line x1="680" y1="248" x2="848" y2="248" stroke="var(--border)" stroke-width="1"></line>
+            <text x="680" y="280" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="11">WAL stream bridge</text>
+            <text x="680" y="308" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="11">Row-level policies</text>
+            <text x="680" y="336" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="11">Zero lock-in</text>
+
+            <!-- Connectors -->
+            <g stroke="var(--text-muted)" stroke-width="1.2">
+              <line x1="304" y1="280" x2="372" y2="280"></line>
+              <line x1="588" y1="280" x2="656" y2="280"></line>
+            </g>
+            <text x="88" y="452" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="11">SCALE 1:1 / ATLAS CORE v1.4</text>
+          </svg></div>
+          <figcaption class="media-caption-bar">
+            <span id="media-caption" data-editable="">Delta replication path between local IndexedDB store and Postgres WAL stream.</span>
+            <span class="media-index" id="media-tag" data-editable="">Fig. 01</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- METRICS -->
+    <section class="page-section" id="sec-metrics">
+      <div class="container">
+        <div class="metrics-grid" id="metrics-grid">
+            <div class="metric-cell">
+              <div class="metric-val" data-editable="">14 ms</div>
+              <div class="metric-lbl" data-editable="">Median local write</div>
+              <div class="metric-note" data-editable="">No network wait on mutations</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-val" data-editable="">99.98%</div>
+              <div class="metric-lbl" data-editable="">Sync convergence</div>
+              <div class="metric-note" data-editable="">Across 1.2M recorded sessions</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-val" data-editable="">18 KB</div>
+              <div class="metric-lbl" data-editable="">Gzipped core</div>
+              <div class="metric-note" data-editable="">Zero runtime dependencies</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-val" data-editable="">4,200</div>
+              <div class="metric-lbl" data-editable="">Active apps</div>
+              <div class="metric-note" data-editable="">Production tools and workspaces</div>
+            </div></div>
+      </div>
+    </section>
+
+    <!-- OVERVIEW -->
+    <section class="page-section" id="sec-overview">
+      <div class="container overview-grid">
+        <aside class="overview-aside">
+          <h2 class="section-heading" id="overview-heading" data-editable="">Overview</h2>
+          <p class="section-lead" id="overview-lead" data-editable="">Why the project exists, how it was built, and what changed in production.</p>
+
+          <div class="tags-block">
+            <div class="tags-title" id="tags-heading" data-editable="">Stack and disciplines</div>
+            <div class="tags-list" id="tags-list">
+            <span class="tag-item">
+              <span data-editable="">TypeScript</span>
+              
+            </span>
+            <span class="tag-item">
+              <span data-editable="">WebAssembly</span>
+              
+            </span>
+            <span class="tag-item">
+              <span data-editable="">IndexedDB</span>
+              
+            </span>
+            <span class="tag-item">
+              <span data-editable="">CRDTs</span>
+              
+            </span>
+            <span class="tag-item">
+              <span data-editable="">PostgreSQL</span>
+              
+            </span>
+            <span class="tag-item">
+              <span data-editable="">WebSockets</span>
+              
+            </span></div>
+          </div>
+        </aside>
+
+        <div class="narrative-stack" id="narrative-stack">
+            <article class="narrative-block">
+              <h3 data-editable="">The problem</h3>
+              <p data-editable="">Web applications still stall or drop user input when a connection flickers. Traditional REST and GraphQL layers push teams into writing brittle optimistic-UI caches by hand.</p>
+            </article>
+            <article class="narrative-block">
+              <h3 data-editable="">The architecture</h3>
+              <p data-editable="">Atlas runs a delta-state CRDT engine inside the browser backed by IndexedDB. Every interaction reads and writes locally first while a background worker streams compressed diffs to Postgres.</p>
+            </article>
+            <article class="narrative-block">
+              <h3 data-editable="">What changed</h3>
+              <p data-editable="">Teams moving to Atlas removed roughly 60% of their client state-management code and kept interaction latency under one frame on unstable mobile networks.</p>
+            </article></div>
+      </div>
+    </section>
+
+    <!-- HIGHLIGHTS / DELIVERABLES -->
+    <section class="page-section" id="sec-highlights">
+      <div class="container">
+        <div class="section-header-row">
+          <h2 class="section-heading" id="highlights-heading" data-editable="">Architecture</h2>
+          <p class="section-lead" id="highlights-lead" data-editable="">Three core components designed to adopt incrementally.</p>
+        </div>
+
+        <div class="highlights-grid" id="highlights-grid">
+            <article class="highlight-item">
+              <div class="highlight-index">01</div>
+              <h3 data-editable="">Deterministic Conflict Merge</h3>
+              <p data-editable="">Field-level Hybrid Logical Clocks ensure every client converges to the same state without server locks.</p>
+            </article>
+            <article class="highlight-item">
+              <div class="highlight-index">02</div>
+              <h3 data-editable="">Schema-Safe Adapters</h3>
+              <p data-editable="">Generate typed client queries directly from Postgres, SQLite, or Prisma schemas with migration checks.</p>
+            </article>
+            <article class="highlight-item">
+              <div class="highlight-index">03</div>
+              <h3 data-editable="">Time-Travel Inspector</h3>
+              <p data-editable="">Inspect local mutations, simulate packet loss, and step through sync frames directly in the browser.</p>
+            </article></div>
+      </div>
+    </section>
+
+    <!-- ROADMAP / MILESTONES -->
+    <section class="page-section" id="sec-timeline">
+      <div class="container">
+        <div class="section-header-row">
+          <h2 class="section-heading" id="timeline-heading" data-editable="">Roadmap</h2>
+          
+        </div>
+
+        <div class="timeline-list" id="timeline-list">
+            <div class="timeline-row">
+              <div class="timeline-date" data-editable="">Q1 2025</div>
+              <div>
+                <div class="timeline-title" data-editable="">Core CRDT Engine &amp; Benchmarks</div>
+                <div class="timeline-desc" data-editable="">Published delta-sync specification and 100k-record stress benchmarks.</div>
+              </div>
+              <div class="timeline-actions">
+                <button type="button" class="milestone-state" data-status="completed" data-cycle-milestone="0" title="Click in Edit mode to cycle status">
+                  Completed
+                </button>
+                
+              </div>
+            </div>
+            <div class="timeline-row">
+              <div class="timeline-date" data-editable="">Q3 2025</div>
+              <div>
+                <div class="timeline-title" data-editable="">Postgres &amp; SQLite Bridge</div>
+                <div class="timeline-desc" data-editable="">Shipped replication adapters with row-level permission rules.</div>
+              </div>
+              <div class="timeline-actions">
+                <button type="button" class="milestone-state" data-status="completed" data-cycle-milestone="1" title="Click in Edit mode to cycle status">
+                  Completed
+                </button>
+                
+              </div>
+            </div>
+            <div class="timeline-row">
+              <div class="timeline-date" data-editable="">Q1 2026</div>
+              <div>
+                <div class="timeline-title" data-editable="">End-to-End Encrypted Workspaces</div>
+                <div class="timeline-desc" data-editable="">Zero-knowledge key rotation for healthcare and regulated teams.</div>
+              </div>
+              <div class="timeline-actions">
+                <button type="button" class="milestone-state" data-status="active" data-cycle-milestone="2" title="Click in Edit mode to cycle status">
+                  In Progress
+                </button>
+                
+              </div>
+            </div>
+            <div class="timeline-row">
+              <div class="timeline-date" data-editable="">Q3 2026</div>
+              <div>
+                <div class="timeline-title" data-editable="">Swift &amp; Kotlin SDKs</div>
+                <div class="timeline-desc" data-editable="">Shared local store bindings for offline-first mobile apps.</div>
+              </div>
+              <div class="timeline-actions">
+                <button type="button" class="milestone-state" data-status="planned" data-cycle-milestone="3" title="Click in Edit mode to cycle status">
+                  Planned
+                </button>
+                
+              </div>
+            </div></div>
+      </div>
+    </section>
+
+    <!-- TEAM & RESOURCES -->
+    <section class="page-section" id="sec-people">
+      <div class="container bottom-split">
+        <div>
+          <div class="ledger-col-head">
+            <h3 id="team-heading" data-editable="">Contributors</h3>
+            <span class="ledger-count" id="team-count">03</span>
+          </div>
+          <div id="team-list">
+            <div class="team-row">
+              <span class="avatar">EL</span>
+              <div>
+                <div class="team-name" data-editable="">Elena Lin</div>
+                <div class="team-role" data-editable="">Systems Architect</div>
+              </div>
+            </div>
+            <div class="team-row">
+              <span class="avatar">MO</span>
+              <div>
+                <div class="team-name" data-editable="">Marcus Okafor</div>
+                <div class="team-role" data-editable="">Distributed Storage Engineer</div>
+              </div>
+            </div>
+            <div class="team-row">
+              <span class="avatar">SR</span>
+              <div>
+                <div class="team-name" data-editable="">Sofia Reyes</div>
+                <div class="team-role" data-editable="">Documentation &amp; DX</div>
+              </div>
+            </div></div>
+        </div>
+
+        <div>
+          <div class="ledger-col-head">
+            <h3 id="resources-heading" data-editable="">Resources</h3>
+            <span class="ledger-count" id="resources-count">04</span>
+          </div>
+          <div id="resource-list">
+            <a href="#sec-people" class="resource-row" onclick="return false;">
+              <div>
+                <div class="resource-title" data-editable="">GitHub Repository</div>
+                <div class="resource-sub" data-editable="">github.com/atlas-sync/core</div>
+              </div>
+              <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
+            </a>
+            <a href="#sec-people" class="resource-row" onclick="return false;">
+              <div>
+                <div class="resource-title" data-editable="">Architecture Notes</div>
+                <div class="resource-sub" data-editable="">PDF, 14 pages, Oct 2026</div>
+              </div>
+              <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
+            </a>
+            <a href="#sec-people" class="resource-row" onclick="return false;">
+              <div>
+                <div class="resource-title" data-editable="">Multi-Tab Conflict Sandbox</div>
+                <div class="resource-sub" data-editable="">Interactive browser demo</div>
+              </div>
+              <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
+            </a>
+            <a href="#sec-people" class="resource-row" onclick="return false;">
+              <div>
+                <div class="resource-title" data-editable="">Release Changelog</div>
+                <div class="resource-sub" data-editable="">v1.4.2 migration notes</div>
+              </div>
+              <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
+            </a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span id="footer-copy" data-editable="">Atlas Sync — MIT License, 2026</span>
+      <a href="#top" class="back-top">
+        <span>Back to top</span>
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- SIGNATURE FLOATING STUDIO DOCK (EXCLUDED ON EXPORT) -->
+  
+
+  <!-- MODAL -->
+  
+
+  
+
+  
+
+<script>
+          (function(){
+            var btn = document.getElementById('btn-theme');
+            if (!btn) return;
+            btn.addEventListener('click', function(){
+              var root = document.documentElement;
+              root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+            });
+          })();
+        </script></body></html>
