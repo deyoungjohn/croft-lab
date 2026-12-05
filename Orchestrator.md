@@ -65,6 +65,15 @@ This document tracks orchestrator topology, handoff rules, and all orchestrator-
 
 ---
 
+### DEC-007 — Croft Studio (Visual Drag & Drop + AI Prompt / gnomcp + Live gnoweb Preview)
+- **Date:** 2026-12-05
+- **Decided by:** User + Cloud Orchestrator (Sole Active Agent via Cloud-Mode)
+- **Context:** Live local `gnodev` + Adena QA showed that typing multi-field widget configs into `$help` / Adena popups creates severe onboarding friction.
+- **Decision:** Keep 100% of published pages on-chain and rendered natively by `gnoweb`, and ship **Croft Studio** (`croft/studio/`, Next.js 14 + React + Tailwind) with two authoring modes sharing a real-time `gnoweb` Live Preview: (1) Visual Drag & Drop builder compiling a Croftfile in the background, and (2) AI Prompt / `gnomcp` mode — both publishing in **1 Adena signature** via `croft/v0.PublishCroftfile(slug, src)`.
+- **Status:** Shipped (`v1`)
+
+---
+
 ## 3. M0 Decision Gates (From Blueprint §10)
 
 | Gate | Question | Decision / Outcome | Status |

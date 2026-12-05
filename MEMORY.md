@@ -70,6 +70,11 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
 
 ## 5. Chronological Change Log
 
+### 2026-12-05 — DEC-007 Shipped: Croft Studio (Next.js Drag & Drop + AI Prompt / gnomcp + Live Preview) & `PublishCroftfile` (Cloud Orchestrator)
+- Added 1-tx `PublishCroftfile(cur, slug, src)` in `gno/r/croft/v0/croft.gno` + `TestPublishCroftfileCreateUpdateAndPermissions` + `agent/SKILL.md` update.
+- Built `studio/` (Next.js 14 + React 18 + Tailwind + TypeScript): Visual Drag & Drop builder with structured forms for all 17 widgets, AI Prompt / `gnomcp` builder, real-time `gnoweb` Dark/Light Live Preview, background Croftfile compiler/validator, and 1-click Adena publish (Local `gnodev` + Onyx switcher).
+- Verified `npm run typecheck`, `npm run build`, `gno test` (all 10 packages), and local `gnodev` `scripts/e2e.sh` green.
+
 ### 2026-12-02 — Community X-Feed, Timeline Likes/Replies, UI Privacy (`JoinPrivate`/`TipPrivate`), `ScheduleWidget` & `https://` Images (Local Orchestrator)
 - Upgraded `gno/r/feed/v0` with on-chain ❤️ `Like` (1/address/post), 💬 `Reply` (<=200B), and multi-member **Community Feed** (`SetCommunityMode`, admin `AddMember`/`RemoveMember`, `PostAsMember`), plus `EngagementStats()` wired into `croft/v0` `:metrics`.
 - Added optional `https://` cover/thumbnail image support (`img=https://...`) to `HeroWidget` and `ShowcaseWidget` in `croftkit/v0` (verified against `gnoweb` `ext_imgvalidator.go`).
