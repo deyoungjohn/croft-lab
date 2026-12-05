@@ -175,3 +175,7 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
 - Created lab governance and tracking files in `croft-lab`: `AGENTS.md`, `Orchestrator.md`, `BUILD_PLAN.md`, `MEMORY.md`, `FRICTION_LOG.md`, plus `handoffs/` and `prompts/` directories.
 - Scaffolded `deyoungjohn/croft` repo layout matching Blueprint §3 (`gno/`, `agent/`, `scripts/`, `docs/VERIFY.md`, `.github/workflows/`, `README.md`, `LICENSE` Apache-2.0, `.gitignore`).
 - Installed Gno toolchain (`gno`, `gnokey`, `gnodev` from `gnolang/gno` `v1.8.0`) in Cloud Orchestrator devbox.
+
+### Studio Frontend Invariants (2026-12-05)
+- **Zero-Layout-Shift Error Invariant:** Never render top-of-page validation banners. Every error message in the React frontend must appear directly where the error occurred (under the offending input, inside the card/dialog, or as a fixed overlay toast for button actions), with pre-reserved fixed whitespace (`h-4` / `h-5`) so showing or hiding error text never distorts or shifts the page layout.
+- **No-Space Audit Invariant:** All free-text widget and page inputs must maintain local structured state (never round-trip `.trim()` on every keystroke) so spaces type naturally everywhere; only URL, slug, language, and numeric fields strip spaces.
