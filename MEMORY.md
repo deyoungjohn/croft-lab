@@ -72,6 +72,12 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
 
 ## 5. Chronological Change Log
 
+### 2026-12-06 — Studio `:build` Redirect, `gnomcp` AI-First Wording, 6 `gnoweb` Color Palettes & BeUI ColorPicker (Cloud Orchestrator)
+- Rewrote `gno/r/croft/v0/builder.gno` (`:build`) to redirect builders to **Croft Studio** (`studioURL`, admin-updatable via `SetStudioURL`) and highlight **`gnomcp` AI agents** (`PublishCroftfile`), removing `"no AI agent needed"`.
+- Verified `gnoweb` v1.8.0 supports 6 native `<gno-button variant="...">` color palettes (`success` Green `#60AB96`, `info` Blue `#49AFEB`, `warning` Amber `#FACC32`, `caution` Coral `#EB6C49`, `tip` Purple `#7F49EB`, plus Neutral monochrome) and combinable `outline` variants.
+- Switched Croft's default primary button palette from purple (`tip`) to **Emerald Green (`success`)**, added `accent: green | blue | amber | coral | purple | neutral` to `croftkit/v0` Croftfile & `RenderCtx`, and wired `AccentButtonVariant` across `feed/v0`, `rsvp/v0`, and `tipjar/v0`.
+- Installed BeUI `ColorPicker` (`color-picker.tsx`, archived in `croft-lab/UI/motion/color-picker.tsx`) into Croft Studio `VisualBuilder.tsx` with the 6 `gnoweb` presets + live preview color rendering.
+
 ### 2026-12-06 — DEC-008: Goal Campaign Escrow Auto-Payout, Creator Contributions & Member Updates Author Fix (Cloud Orchestrator)
 - Upgraded `gno/r/tipjar/v0` (`tipjar.gno`, `tipjar_test.gno`):
   - Replaced hardcoded `"Small Acts, Immense Change."` fallback heading with `"Funding Goal"`.
