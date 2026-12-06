@@ -73,6 +73,10 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
 
 ## 5. Chronological Change Log
 
+### 2026-12-06 — Studio Strict Single-Emoji Validation & Pre-Adena On-Chain Slug Uniqueness Check (Cloud Orchestrator)
+- Added `validateSingleEmoji` in `studio/src/lib/croftfile.ts` using `Intl.Segmenter` (grapheme clusters) + Unicode `\p{Extended_Pictographic}` / `\p{Regional_Indicator}{2}` regex + 16-byte cap; wired into the Emoji Picker modal's custom input with a zero-shift inline error line rejecting plain text, numbers, and multiple emojis.
+- Added Next.js API route `studio/src/app/api/check-slug/route.ts` querying `croft/v0.OwnerOf` and `IsEditor` via Gno ABCI `vm/qeval` (local `gnodev` or Onyx testnet); wired live debounced (350ms) and blocking pre-Adena slug uniqueness checks in `StudioApp.tsx`.
+
 ### 2026-12-06 — Studio Per-Page Singleton Widget Validation (Cloud Orchestrator)
 - Added explicit `"singleton": true/false` per widget across all 5 page types in `studio/src/lib/page-widgets.json` (only `callout` and `code` are repeatable; all stateful & structural widgets are one-per-page).
 - `Add Widget` checks the active page's canvas onClick independently per page type and greys out / disables already-added singleton widgets with an `"Already added"` badge; modal `OK` runs a final live check before committing (with a zero-shift inline error line), and `validateStudioFields` also blocks duplicate singletons in pasted Croftfiles before Adena.
