@@ -8,8 +8,8 @@ This is the shared, persistent log of project state, build decisions, changes, u
 
 - **Project:** Croft — On-chain personal homepages with untrusted third-party widgets on Gno.land (Gnome Tavern Hackathon)
 - **Deadline:** 18 Dec 2026, 01:00 UTC (target submission: 17 Dec 2026)
-- **Current Phase:** **Expansion E1–E4 COMPLETE** (51 tests across 10 packages + `e2e.sh` green; `/v0` feature-complete!) → Next: **M6 Docs (`ARCHITECTURE.md`, `SECURITY.md`, `DEMO.md`, full `README.md`)** + local browser/Adena QA → **Onyx batch deploy (~14–15 Dec per DEC-004)** + **M5 Real Users & Demo Video**.
-- **Active Orchestrators:** Cloud Orchestrator (remote devbox) + Local Orchestrator (local Linux machine, onboarded 2026-11-30)
+- **Current Phase:** **Croft Studio (`DEC-007`) + Campaign Escrow (`DEC-008`) Shipped & In Local QA** (all 10 Gno packages + `studio/` Next.js build green) → Next: Finish local Adena QA → **M6 Public Docs (`ARCHITECTURE.md`, `SECURITY.md`, `DEMO.md`, full `README.md`)** → **Onyx batch deploy (~14–15 Dec per DEC-004)** → **M5 Real Users & Demo Video**.
+- **Active Orchestrators:** Cloud Orchestrator (Sole Active Agent via Cloud-Mode Git-Bundle workflow)
 - **Public Code Repo:** `deyoungjohn/croft` (`/home/antigravity/deyoungjohn/croft`)
 - **Private Lab Repo:** `deyoungjohn/croft-lab` (`/home/antigravity/deyoungjohn/croft-lab`)
 - **Target Testnet:** Onyx (`onyx-1`)
@@ -33,6 +33,8 @@ This is the shared, persistent log of project state, build decisions, changes, u
 | DEC-004 | 2026-11-29 | Local-first testing only (`gno test` + `gnodev`); defer Onyx `/v0` deploy until 2–3 days before deadline | Deployed Gno packages are immutable; `gpao` is ~38s so we can deploy cleanly once all testing is complete. |
 | DEC-005 | 2026-11-30 | Onboard Local Orchestrator (Dual-Orchestrator mode active) | Enables local Adena/browser QA, demo recording, and parallel product expansion alongside Cloud Orchestrator. |
 | DEC-006 | 2026-11-30 | Expand Croft into an On-Chain Page Platform (`E1`–`E4`, 8→10 packages) | Pre-Onyx-deploy window lets us refactor to page-scoped `(owner, pageID)` cleanly, add multi-page, editors, transfer, templates, pure widgets, `poll/v0`, `rsvp/v0`, `tipjar` goal mode, and directory. |
+| DEC-007 | 2026-12-05 | Build **Croft Studio** (`studio/`, Next.js 14 + React + Tailwind) + 1-tx `PublishCroftfile` | Eliminates painful `$help`/Adena form typing while keeping 100% of published pages on-chain and rendered natively by `gnoweb`. Supports Visual Drag & Drop + AI Prompt / `gnomcp` + Live Preview. |
+| DEC-008 | 2026-12-06 | On-chain Goal Campaign Escrow with auto-payout to chosen `beneficiary` wallet + creator contributions | Goal campaigns (`goal > 0`) hold funds safely in `tipjar/v0` escrow until target is met, then auto-pay out 100% to the chosen wallet; creators can contribute to their own campaigns (plain tip jars remain immediate non-custodial forwards). |
 
 *(See `Orchestrator.md` for full governance details and closed M0 decision gates.)*
 
@@ -69,6 +71,24 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
 ---
 
 ## 5. Chronological Change Log
+
+### 2026-12-06 — DEC-008: Goal Campaign Escrow Auto-Payout, Creator Contributions & Member Updates Author Fix (Cloud Orchestrator)
+- Upgraded `gno/r/tipjar/v0` (`tipjar.gno`, `tipjar_test.gno`):
+  - Replaced hardcoded `"Small Acts, Immense Change."` fallback heading with `"Funding Goal"`.
+  - Added on-chain escrow for goal campaigns (`capUgnot > 0`): contributions accumulate in `tipjar` realm escrow (`EscrowBalancePage`) and automatically transfer 100% to the chosen `beneficiary=<g1...>` payout wallet (defaulting to page owner) the instant `totalRaised >= capUgnot` (`IsPaidOutPage`).
+  - Allowed community/page creators to contribute to their own goal campaigns (plain non-goal tip jars still block self-tipping and forward immediately).
+  - Added `TestTipjarEscrowAutoPayoutAndCreatorContribution` — all 10 Gno packages green.
+- Fixed `gno/r/feed/v0/feed.gno`: Member Updates posts now render the author's registered display name or short wallet address instead of falling back to the community page slug (`g1.../slug`).
+- Added validated **Payout wallet** (`beneficiary=g1...`) input in Croft Studio `WidgetForm.tsx` and escrow status in `LivePreview.tsx`.
+
+### 2026-12-05 — Croft Studio UX Polish: Resizable Divider, Per-Page JSON Widget Registry, MorphSelect, Local Inter, 1-Tx Polls & Zero-Shift Errors (Cloud Orchestrator)
+- **Slidable Split & Widget Registry (`cbe2058`):** Added draggable desktop divider between canvas (min `50%`) and live preview (min `30%`, double-click resets 50/50); created `studio/src/lib/page-widgets.json` with 54 per-page-type widget entries (zero `/` in names: `Bio` vs `Intro`, `Tip Jar` vs `Funding Goal`, `Member Updates` vs `Timeline`, etc.) + feature pills; enforced single-line floating labels with hover/focus tooltips.
+- **1-Tx Poll, Schedule, MorphSelect & Bundled Inter (`7197faa`):** Added `PollForm` + on-chain `poll.SyncFromHost` in `poll/v0` & `croft/v0` so polls publish live in 1 tx; added structured `ScheduleForm` with strict 24h `HH:MM` validation; wired BeUI `MorphSelect` (`select-morph.tsx` archived in `croft-lab/UI/motion/`) across all dropdowns; fixed Callout parity (`tip | info | warning`); bundled `@fontsource-variable/inter` offline + local Croft SVG favicon/logo; enforced strict slug consecutive-hyphen and real `https://` URL validation.
+- **Zero-Layout-Shift Error & No-Space Invariants (`026de83`):** Removed top validation banner; reserved fixed `h-4` error slots beneath every `FloatingLabelInput` / `FloatingLabelTextarea` + fixed bottom-right toast for wallet/publish status; added client-side Discovery Tags validation; refactored all `WidgetForm` editors to local React state so spaces and Hero CTA fields type freely.
+- **Studio Design System Upgrade (`a1e78d7`):** Blank-by-default create pages with `"Use template"` button; Portfolio-only human avatar picker; wired Spectrum UI `FloatingLabelInput` + `@base-ui/react` `Input`/`Label` (archived in `croft-lab/UI/{ui,spectrumui}/`); fixed 2-column Links widget; integrated BeUI `SortableStack` (`motion/react`) with smooth chevron/accordion transitions; enforced Inter typography weights (body `450`, captions `400`, all other weights `> 500`); state-aware multi-select Add Widget modal (`OK`/`Cancel`).
+- **Permanent Studio Frontend Invariants:**
+  - **Zero-Layout-Shift Error Invariant:** Never render top-of-page validation banners; errors appear directly where they occur with pre-reserved fixed whitespace (`h-4`/`h-5`) or fixed overlay toasts so layout never shifts.
+  - **No-Space Input Invariant:** Free-text inputs maintain local structured state (never round-trip `.trim()` per keystroke); only URL, slug, language, and numeric fields strip spaces.
 
 ### 2026-12-05 — DEC-007 Shipped: Croft Studio (Next.js Drag & Drop + AI Prompt / gnomcp + Live Preview) & `PublishCroftfile` (Cloud Orchestrator)
 - Added 1-tx `PublishCroftfile(cur, slug, src)` in `gno/r/croft/v0/croft.gno` + `TestPublishCroftfileCreateUpdateAndPermissions` + `agent/SKILL.md` update.
@@ -176,6 +196,3 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
 - Scaffolded `deyoungjohn/croft` repo layout matching Blueprint §3 (`gno/`, `agent/`, `scripts/`, `docs/VERIFY.md`, `.github/workflows/`, `README.md`, `LICENSE` Apache-2.0, `.gitignore`).
 - Installed Gno toolchain (`gno`, `gnokey`, `gnodev` from `gnolang/gno` `v1.8.0`) in Cloud Orchestrator devbox.
 
-### Studio Frontend Invariants (2026-12-05)
-- **Zero-Layout-Shift Error Invariant:** Never render top-of-page validation banners. Every error message in the React frontend must appear directly where the error occurred (under the offending input, inside the card/dialog, or as a fixed overlay toast for button actions), with pre-reserved fixed whitespace (`h-4` / `h-5`) so showing or hiding error text never distorts or shifts the page layout.
-- **No-Space Audit Invariant:** All free-text widget and page inputs must maintain local structured state (never round-trip `.trim()` on every keystroke) so spaces type naturally everywhere; only URL, slug, language, and numeric fields strip spaces.

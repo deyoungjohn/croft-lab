@@ -74,6 +74,15 @@ This document tracks orchestrator topology, handoff rules, and all orchestrator-
 
 ---
 
+### DEC-008 — On-Chain Goal Campaign Escrow & Creator Contributions
+- **Date:** 2026-12-06
+- **Decided by:** User + Cloud Orchestrator
+- **Context:** Community/campaign creators needed to contribute to their own funding goals and route raised funds to a chosen payout wallet only once the target is met.
+- **Decision:** Keep the lean 10-package footprint by adding on-chain escrow directly inside `tipjar/v0` whenever `goal > 0`: contributions are held in the `tipjar` realm until `totalRaised >= goal`, then automatically paid out 100% to the configured `beneficiary=<g1...>` wallet (defaulting to page owner). Creators may contribute to their own goal campaigns; plain non-goal tip jars remain immediate non-custodial forwards.
+- **Status:** Shipped & Verified (`gno test ./gno/...` all 10 packages green)
+
+---
+
 ## 3. M0 Decision Gates (From Blueprint §10)
 
 | Gate | Question | Decision / Outcome | Status |
