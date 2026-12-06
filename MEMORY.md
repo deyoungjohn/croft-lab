@@ -73,6 +73,10 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
 
 ## 5. Chronological Change Log
 
+### 2026-12-06 — Studio Per-Page Singleton Widget Validation (Cloud Orchestrator)
+- Added explicit `"singleton": true/false` per widget across all 5 page types in `studio/src/lib/page-widgets.json` (only `callout` and `code` are repeatable; all stateful & structural widgets are one-per-page).
+- `Add Widget` checks the active page's canvas onClick independently per page type and greys out / disables already-added singleton widgets with an `"Already added"` badge; modal `OK` runs a final live check before committing (with a zero-shift inline error line), and `validateStudioFields` also blocks duplicate singletons in pasted Croftfiles before Adena.
+
 ### 2026-12-06 — Studio 6-Circle `PalettePicker`, 32-Emoji Modal & Full Pre-Publish Widget Validation (Cloud Orchestrator)
 - Replaced the draggable color area/slider with `studio/src/components/motion/palette-picker.tsx` showing only the 6 native `gnoweb` color circles with a spring-gliding selection ring and unified open/close animation.
 - Converted the Page Emoji selector into a categorized **32-emoji modal** (`Click → choose emoji → OK / Cancel`).
