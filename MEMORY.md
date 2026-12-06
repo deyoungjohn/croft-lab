@@ -35,6 +35,7 @@ This is the shared, persistent log of project state, build decisions, changes, u
 | DEC-006 | 2026-11-30 | Expand Croft into an On-Chain Page Platform (`E1`–`E4`, 8→10 packages) | Pre-Onyx-deploy window lets us refactor to page-scoped `(owner, pageID)` cleanly, add multi-page, editors, transfer, templates, pure widgets, `poll/v0`, `rsvp/v0`, `tipjar` goal mode, and directory. |
 | DEC-007 | 2026-12-05 | Build **Croft Studio** (`studio/`, Next.js 14 + React + Tailwind) + 1-tx `PublishCroftfile` | Eliminates painful `$help`/Adena form typing while keeping 100% of published pages on-chain and rendered natively by `gnoweb`. Supports Visual Drag & Drop + AI Prompt / `gnomcp` + Live Preview. |
 | DEC-008 | 2026-12-06 | On-chain Goal Campaign Escrow with auto-payout to chosen `beneficiary` wallet + creator contributions | Goal campaigns (`goal > 0`) hold funds safely in `tipjar/v0` escrow until target is met, then auto-pay out 100% to the chosen wallet; creators can contribute to their own campaigns (plain tip jars remain immediate non-custodial forwards). |
+| DEC-009 | 2026-12-06 | Flat top-level page URLs (`v0:<slug>`) + bare user-chosen emojis + persistent Studio drafts | Elevates Croft from personal sub-pages (`v0:<owner>/<slug>`) to a first-class flat-slug space platform (`v0:the-commit`); portfolio pages default to the creator's username. |
 
 *(See `Orchestrator.md` for full governance details and closed M0 decision gates.)*
 
@@ -71,6 +72,11 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
 ---
 
 ## 5. Chronological Change Log
+
+### 2026-12-06 — DEC-009: Flat Top-Level Slugs (`v0:<slug>`), Bare Customizable Page Emojis, Persistent Studio Drafts & Reload Guard (Cloud Orchestrator)
+- **Flat Top-Level URLs:** Reworked `PublishCroftfile`, `QuickCreatePage`, `CreateBlankPage`, `scripts/seed-local.sh`, Studio `adena.ts`, and `LivePreview.tsx` so pages live directly at `r/nym-croft001/croft/v0:<slug>` (e.g. `v0:the-commit`), with Portfolio pages defaulting to the creator's username/handle when slug is left blank.
+- **Bare Page Emojis (`icon:`):** Added `icon:` to `croftkit/v0` (`Spec`, `Parse`/`Format`), `Page.Icon` in `croft/v0`, and bare unenclosed emoji rendering in `render.gno` & `LivePreview.tsx` (removed rounded-rectangle SVG boxes). Added a Page Emoji Picker for all page types in Studio.
+- **Studio Persistence & Polish:** Added per-page-type draft persistence in `StudioApp.tsx` so switching page types never loses form data, plus a native `beforeunload` reload warning popup; fixed BeUI `ColorPicker` clipping (`align="end"`, removed duplicate trigger swatch); removed `guestbook` from Community widgets in `page-widgets.json`.
 
 ### 2026-12-06 — Studio `:build` Redirect, `gnomcp` AI-First Wording, 6 `gnoweb` Color Palettes & BeUI ColorPicker (Cloud Orchestrator)
 - Rewrote `gno/r/croft/v0/builder.gno` (`:build`) to redirect builders to **Croft Studio** (`studioURL`, admin-updatable via `SetStudioURL`) and highlight **`gnomcp` AI agents** (`PublishCroftfile`), removing `"no AI agent needed"`.

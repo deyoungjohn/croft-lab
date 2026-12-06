@@ -83,6 +83,15 @@ This document tracks orchestrator topology, handoff rules, and all orchestrator-
 
 ---
 
+### DEC-009 — Flat Top-Level Page Slugs (`v0:<slug>`) & Bare Page Emojis
+- **Date:** 2026-12-06
+- **Decided by:** User + Cloud Orchestrator
+- **Context:** Scoping community, event, project, and campaign URLs under `<owner>/<slug>` made Croft feel limited to personal sub-pages.
+- **Decision:** Move all newly created pages (`PublishCroftfile`, `QuickCreatePage`, `CreateBlankPage`) to flat top-level slugs (`v0:<slug>`, e.g. `v0:the-commit`), with `portfolio` pages defaulting to the creator's username/handle. Replace boxed SVG page-type icons with bare user-selectable emojis (`icon:` in Croftfile).
+- **Status:** Shipped & Verified (`gno test ./gno/...` all 10 packages + `studio/` build green)
+
+---
+
 ## 3. M0 Decision Gates (From Blueprint §10)
 
 | Gate | Question | Decision / Outcome | Status |
