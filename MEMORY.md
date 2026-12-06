@@ -73,6 +73,11 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
 
 ## 5. Chronological Change Log
 
+### 2026-12-06 — Studio 6-Circle `PalettePicker`, 32-Emoji Modal & Full Pre-Publish Widget Validation (Cloud Orchestrator)
+- Replaced the draggable color area/slider with `studio/src/components/motion/palette-picker.tsx` showing only the 6 native `gnoweb` color circles with a spring-gliding selection ring and unified open/close animation.
+- Converted the Page Emoji selector into a categorized **32-emoji modal** (`Click → choose emoji → OK / Cancel`).
+- Added 1-to-1 pre-publish validation (`validateWidgetSlot`) across all 17 widget kinds in `studio/src/lib/croftfile.ts`; clicking **Publish Page (1 tx)** refuses to invoke Adena until every page field and widget slot is valid, auto-expanding and scrolling to the first invalid widget card.
+
 ### 2026-12-06 — DEC-009: Flat Top-Level Slugs (`v0:<slug>`), Bare Customizable Page Emojis, Persistent Studio Drafts & Reload Guard (Cloud Orchestrator)
 - **Flat Top-Level URLs:** Reworked `PublishCroftfile`, `QuickCreatePage`, `CreateBlankPage`, `scripts/seed-local.sh`, Studio `adena.ts`, and `LivePreview.tsx` so pages live directly at `r/nym-croft001/croft/v0:<slug>` (e.g. `v0:the-commit`), with Portfolio pages defaulting to the creator's username/handle when slug is left blank.
 - **Bare Page Emojis (`icon:`):** Added `icon:` to `croftkit/v0` (`Spec`, `Parse`/`Format`), `Page.Icon` in `croft/v0`, and bare unenclosed emoji rendering in `render.gno` & `LivePreview.tsx` (removed rounded-rectangle SVG boxes). Added a Page Emoji Picker for all page types in Studio.
