@@ -275,3 +275,8 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
 ### 2026-12-07 — Fixed TM2 `abci_query` Base64 Encoding in `/api/get-page` & `/api/check-slug`
 - **Root Cause:** Both `/api/get-page` and `/api/check-slug` sent `"0x" + hex` in `abci_query` `params.data`, which TM2 JSON-RPC rejected with `/std.InternalError` (`Data: null`) because TM2 expects **base64**-encoded `params.data`.
 - **Fix & Live Verification:** Switched both routes to `Buffer.from(payload, "utf8").toString("base64")` and verified end-to-end against live `gnodev` + Studio `:4000` (`?edit=alex-rivera` loads the full Croftfile and `/api/check-slug` enforces real on-chain ownership).
+
+### 2026-12-07 — Code Snippet Select + Textarea, Full-Width Canvas Widgets & Page-Type Auto-Sort
+- **Code Snippet Editor (`WidgetForm.tsx`, `LivePreview.tsx`):** Replaced Language text input with BeUI `MorphSelect` (`go`, `sh`, `ts`, `js`, `py`, `rust`, `sol`, `json`, `toml`, `md`, `text`) and Code Snippet input with a multi-line monospace `FloatingLabelTextarea` (auto-encoding/decoding `\n`/`\t` cleanly for single-line Croftfiles and rendering multi-line code + language badge in `LivePreview`).
+- **Full-Width Canvas Widgets (`sortable-list.tsx`):** Removed the `max-w-md` cap on `SortableList` so widget cards always fill 100% of the canvas width and expand live as the user drags the divider.
+- **Page-Type-Aware `Auto-sort` (`templates.ts`, `VisualBuilder.tsx`):** Added `CONVENTIONAL_WIDGET_ORDER` and stable `autoSortWidgets(pageType, slots)` plus an `Auto-sort` button next to `+ Add Widget` that orders widgets into each page type's conventional reading/conversion order (Hero → Intro/Bio → Callout → core blocks → FAQ/Links/Guestbook).
