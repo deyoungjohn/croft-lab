@@ -259,3 +259,9 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
 ### 2026-12-07 — Impostor-Proof Creator Identity & Studio `?edit=` / `?fork=` Load Fixes
 - **Cryptographic Creator Identity (`render.gno`):** Every rendered page header now displays the owner's short address (`g1...`) alongside their display name, and `:source:<handle>` displays the full `Owner` address and `Created at block #<N>` provenance so cloned pages are immediately distinguishable from originals.
 - **Studio `?edit=` / `?fork=` Load & Fork Safety (`StudioApp.tsx`):** Added `?network=local|onyx` override support, clear error toasts when a slug isn't found on Onyx (explaining the local `gnodev` → `http://localhost:4000` distinction), and automatic stripping of `beneficiary=` overrides on `?fork=`.
+
+### 2026-12-07 — Mobile UX Polish & Live Browser Audit Fixes
+- **`PalettePicker` Viewport Auto-Alignment & Titles (`palette-picker.tsx`, `VisualBuilder.tsx`):** Auto-aligns left/right within the viewport with `max-w-[calc(100vw-2rem)]` so neither **Color** nor **Links** ever clips off-screen; passes explicit `Page Color` vs `Link Color` popover headings.
+- **Tab Switch Scroll Fix (`StudioApp.tsx`):** Smoothly scrolls to top on switching between `Visual Drag & Drop` and `AI Prompt / gnomcp` so the shorter tab is never scrolled out of view.
+- **Rich Preview Renderers (`LivePreview.tsx`):** Added `gnoweb`-faithful renderers for `services`, `showcase`, and `experience` (eliminating raw `::`, `=`, `|` delimiters on Portfolio & Project previews).
+- **Mobile Layout (`StudioApp.tsx`, `VisualBuilder.tsx`, `floating-label-input.tsx`):** 2×2 action button grid on `< sm` header, mobile-only floating `Builder` / `Preview` jump pill (`lg:hidden`), mobile-safe `inset-x-3` toast with 6s auto-dismiss for transient notices, 5-col mobile Emoji grid, and `max-w-[calc(100vw-2rem)]` tooltips.
