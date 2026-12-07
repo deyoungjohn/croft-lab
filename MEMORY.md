@@ -249,3 +249,9 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
   - Added **Vague Prompt Defaults & Anti-Placeholder URL Rule** (slugify rule, theme/color defaults, never invent fake URLs—omit `links`/CTA when no URL is given).
   - Documented raw backtick Go/Gno strings (``Validate(`...`)``) to prevent `gno_eval` quote/backslash parse errors.
   - Distinguished `identity="agent"` (default zero-popup path on `local` and funded `testnet`) vs `identity="session"` (only when user-owned `master-address` is desired), with profile-aware `local` vs `testnet` URLs.
+
+### 2026-12-07 — Studio Realm Link, Edit-to-Studio Redirect, 2-Column Tip Jar & Fork `%20` Fix
+- **Studio Top Bar (`StudioApp.tsx`):** Replaced the chain select dropdown with a direct `Croft Realm (Onyx|Local)` link button back to `${gnowebBase}/r/nym-croft001/croft/v0` and shortened the publish CTA from `Publish Page (1 tx)` to `Publish Page`.
+- **Edit & Fork Redirect to Croft Studio (`render.gno`, `builder.gno`, `/api/get-page`):** Footer `Edit page` and `:edit:<slug>` now redirect cleanly to Croft Studio (`?edit=<slug>`), and `:source:<slug>` adds `🚀 Fork in Croft Studio` (`?fork=<slug>`). Added `/api/get-page` so Croft Studio automatically loads the live on-chain Croftfile when opened with `?edit=` or `?fork=`.
+- **2-Column Tip Jar Layout (`tipjar/v0`, `LivePreview.tsx`):** Stacked Tip Jar / Donate buttons vertically across strictly 2 columns (`<gno-columns>` + `<gno-columns-sep />` on-chain, `grid-cols-2` in Live Preview) so buttons never exceed 2 columns.
+- **Fixed `Fork this page` `+` Encoding Bug (`render.gno`):** Replaced `+` with `%20` in the `ApplyCroftfile` `$help` txlink URL so `gnoweb` no longer passes literal `+` signs into Croftfile tags/widgets.
