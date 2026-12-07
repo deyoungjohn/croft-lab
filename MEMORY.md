@@ -221,3 +221,13 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
 - Scaffolded `deyoungjohn/croft` repo layout matching Blueprint §3 (`gno/`, `agent/`, `scripts/`, `docs/VERIFY.md`, `.github/workflows/`, `README.md`, `LICENSE` Apache-2.0, `.gitignore`).
 - Installed Gno toolchain (`gno`, `gnokey`, `gnodev` from `gnolang/gno` `v1.8.0`) in Cloud Orchestrator devbox.
 
+### 2026-12-07 — Hackathon Competitive Intel, `TODO.md`, and `croft.incepture.dev` Vercel Prod Config
+- **DoraHacks Gnome Tavern Competitive Audit (302 BUIDLs):** Verified official judging rubric (40% Technical Quality, 20% User Appeal, 20% Creativity, 20% Docs & Demo; 4x Builder Retention requires mainnet live at M3/M6, ≥1 release/month, 50 unique addresses by M3 / 100 by M6) and mapped real competitors across direct social/widget realms (*TavernWall, SeatBond, Hush, PledgePoll*), AI/MCP realms (*Errand, TavernBoard, Guildhall, Magna Coda*), and deep-tech infra (*WardScan, Ariadne, SentinelRail, Realm Tap, Flowrail*).
+- **Created `croft-lab/TODO.md`:** Captures the 6-pillar Dec 7–17 sprint plan (Vercel public Studio deploy → Onyx `/v0` deploy → Mode B / escrow / 1-tx technical moat → `gnomcp` agent demo → 10–15 seeded Onyx showcase pages → M6 docs & ≤3-min demo video).
+- **Production Vercel Config (`https://croft.incepture.dev`):**
+  - `studio/src/lib/adena.ts`: Exported `DEFAULT_NETWORK` (automatically `"onyx"` in production builds, `"local"` in local dev, overridable via `NEXT_PUBLIC_DEFAULT_NETWORK`) plus optional `NEXT_PUBLIC_CROFT_REALM_PATH`, `NEXT_PUBLIC_ONYX_RPC`, and `NEXT_PUBLIC_ONYX_GNOWEB` overrides.
+  - `studio/src/components/StudioApp.tsx`: Initialized network selector with `DEFAULT_NETWORK`.
+  - `studio/src/app/api/check-slug/route.ts`: Marked `export const dynamic = "force-dynamic"` so Vercel never caches on-chain slug availability checks.
+  - `studio/src/app/layout.tsx`: Configured `metadataBase: new URL("https://croft.incepture.dev")`, canonical URL, OpenGraph, and Twitter card metadata.
+  - Added `studio/vercel.json` (Next.js framework + security headers) and `studio/.env.example`.
+  - `gno/r/croft/v0/state.gno`: Updated default `studioURL` to `"https://croft.incepture.dev"` so `:build` redirects straight to the live Studio on Onyx out of the box.
