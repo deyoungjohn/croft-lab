@@ -239,3 +239,13 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
 - **Green Studio Theme:** Switched Croft Studio's UI accent theme from `sky` to `emerald` green across all Studio components while keeping semantic Callout alert colors (`info`=blue, `tip`=purple, `warning`=amber, `caution`=red, `success`=green) strictly locked.
 - **Customizable Page Link Color (`croftkit/v0`, `croft/v0`, Studio):** Added `link-color:` directive to `croftkit.Spec`, `croftkit.RenderCtx`, `croft.Page`, `StudioPage`, `VisualBuilder` (**Links** `PalettePicker` + `"Match"` reset), and `LivePreview`—defaulting to the selected page `accent` color unless explicitly overridden.
 - **Centered Smooth Mode Tabs (`StudioApp.tsx`):** Centered `Visual Drag & Drop` and `AI Prompt / gnomcp` in the canvas top pane with a spring-animated active pill (`layoutId="canvas-mode-tab-pill"`) and `<AnimatePresence mode="wait">` content transition.
+
+### 2026-12-07 — Live `gnomcp` Agent Publish Verification & `agent/SKILL.md` Overhaul
+- **Live `gnomcp` Milestone:** Verified zero-Adena-popup 1-tx Croft page publishing end-to-end using Antigravity + `gnomcp` in WSL.
+- **Upgraded `croft/agent/SKILL.md` from live agent dogfooding feedback:**
+  - Synced all **17** built-in widgets (`schedule`, `services`, `experience`, `donate` added) with exact `cfg` syntax, limits, singleton rule, and explicit note that `rsvp` capacity is set via `rsvp.Configure(slug, title, capacity)` while `poll` syncs live in 1 tx.
+  - Added full Croftfile header directives (`icon:`, `accent:`, `link-color:`, `buttons:`, `cards:`, flat `v0:<slug>` URLs) and fixed the `PublishCroftfile` formatting typo.
+  - Documented `PublishCroftfile(slug, src)` idempotency (create or update in place for owner/editors) and free pre-flight slug checks (`OwnerOf` / `IsEditor`).
+  - Added **Vague Prompt Defaults & Anti-Placeholder URL Rule** (slugify rule, theme/color defaults, never invent fake URLs—omit `links`/CTA when no URL is given).
+  - Documented raw backtick Go/Gno strings (``Validate(`...`)``) to prevent `gno_eval` quote/backslash parse errors.
+  - Distinguished `identity="agent"` (default zero-popup path on `local` and funded `testnet`) vs `identity="session"` (only when user-owned `master-address` is desired), with profile-aware `local` vs `testnet` URLs.
