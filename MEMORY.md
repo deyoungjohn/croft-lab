@@ -301,3 +301,6 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
   - Rebuilt `showcase` (Selected Works / Showcase) in `studio/src/components/WidgetForm.tsx` as a structured `ShowcaseForm` with separate Work title, Status, Link URL (validated), and Description inputs per card plus add/remove buttons (up to 6 items).
   - Removed hardcoded `"Fuel the Change"` default headline from `gno/r/tipjar/v0/tipjar.gno` and `studio/src/components/LivePreview.tsx` (goal-mode right column now renders funding buttons directly without an unrequested slogan).
   - Renamed `"Timeline"` → `"Updates"` (`✍️ Post update`, `_No updates posted yet._`) across `gno/r/feed/v0/feed.gno`, `gno/r/croft/v0/{render,metrics}.gno`, `studio/src/lib/page-widgets.json`, `studio/src/components/LivePreview.tsx`, and `studio/src/lib/promptGenerator.ts` so users don't confuse the status feed with a roadmap/event schedule.
+
+- **2026-12-08 (Agent Swarm Project Template):**
+  - Added `project:swarm` (`🤖 Project: Agent Swarm`) across `gno/p/croftkit/v0/pagetype.gno`, `gno/r/croft/v0/croft.gno`, and `studio/src/{lib/templates.ts,components/VisualBuilder.tsx,components/StudioApp.tsx}` (automatically surfaced on `:start` via `ProjectTemplateVariants()` and selectable in Studio under Project templates).
