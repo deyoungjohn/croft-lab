@@ -292,3 +292,7 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
 
 ### 2026-12-08 — Removed External Cover & Hero Image URL Fields from Croft Studio
 - **100% Zero-External-Hosting UX (`VisualBuilder.tsx`, `WidgetForm.tsx`, `page-widgets.json`):** Removed both **Cover Banner URL** and **Hero Image URL** inputs from Croft Studio (keeping `Discovery Tags` full-width below Title & Slug) so Croft pages stay pure on-chain with bare customizable emojis and no off-chain CDN dependencies.
+
+### 2026-12-08 — Independent `SetUsername` & `SetAvatar` (No Auto-Portfolio) & `:build` Button Cleanup
+- **Independent Profile Entrypoints (`croft/v0`):** Added `SetUsername(username)` and `SetAvatar(avatar)` so users can set or update their username or built-in avatar independently with **zero auto-created portfolio page** and **zero forced `displayName` error** when picking an avatar. Also updated `SetProfile` to allow empty `displayName` if the caller already has a username saved.
+- **`:start` & `:build` Cleanup (`builder.gno`):** Wired all `:start` avatar buttons (`Use default avatar`, `Use Mike`..`Use Zara`) to `SetAvatar`, wired `Set username` on `:start` and `:build` to `SetUsername` (replacing the legacy `Claim Gno username` button that auto-created a blank wallet-address portfolio), and shortened `PublishCroftfile (1 tx)` to `PublishCroftfile`.
