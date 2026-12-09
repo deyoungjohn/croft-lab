@@ -73,6 +73,11 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
 
 ## 5. Chronological Change Log
 
+### 2026-12-09 — Studio Imperative Follow-Up Pills, Bare-Domain `https://` Auto-Normalization & Clean Footer (Cloud Orchestrator)
+- **Removed Synced Footer (`PromptBuilder.tsx`):** Removed `:slug · X widgets synced` `MessageFooter` from assistant turns.
+- **Auto-Normalized Bare Domain URLs (`studio/src/app/api/generate-croftfile/route.ts`):** Added `normalizeUrlToken` & `normalizeWidgetCfgUrls` inside `normalizeRawCroftfile` so bare domains like `vercel.com` or `gno.land` in `hero` CTAs, `links`, and `showcase` are automatically upgraded to `https://...` before validation (eliminating false validation notes).
+- **Imperative Action Follow-Up Pills + Reliable Follow-Up Edits:** Updated `SYSTEM_PROMPT` to require direct imperative action pills (never yes/no questions) and force `mode: "apply"` when editing an existing page; added `sanitizeFollowups` server-side to strip question prefixes (`"Would you like to..."`, `"Should we..."`, etc.) and trailing `?` so clicking a pill executes the edit immediately.
+
 ### 2026-12-09 — Switch Studio Default LLM to NVIDIA Nemotron 3.5 Super VL 120B (`:free`) & Full Page-Specific ApprovalCard Questions (Cloud Orchestrator)
 - **Switched Default Model (`studio/src/app/api/generate-croftfile/route.ts`, `studio/.env.example`):** Set `DEFAULT_MODEL` to verified live `nvidia/nemotron-3.5-super-vl:free` (120B MoE, 12B active, 1M context, 100% uptime) and replaced retired `:free` fallbacks (`qwen3-coder:free`, `llama-3.3-70b-instruct:free`, `gemma-3-27b-it:free`) with verified live free models from OpenRouter's `/api/v1/models` catalog (`nvidia/nemotron-3-ultra-550b-a55b:free`, `google/gemma-4-31b-it:free`, `nvidia/nemotron-3.5-lightning:free`, `openrouter/free`).
 - **Complete Minimum-Required ApprovalCard Questions:** Raised `sanitizeQuestions` cap from 3 → 6, expanded `SYSTEM_PROMPT` with exact minimum required questions per page type (Project, Event, Campaign, Community, Portfolio, and unspecified type — 4–6 targeted steps covering title/focus, page type/sub-style, widgets, links/goal/schedule, and theme/accent), and upgraded `buildFallbackClarificationCard` from 2 → 4 questions.
