@@ -342,3 +342,9 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
 - **2026-12-08 (Selected Works Status Select & Compact Density Live Preview):**
   - Replaced `ShowcaseForm` status text input in `studio/src/components/WidgetForm.tsx` with a `MorphSelect` dropdown (`No status`, `Live`, `Active`, `Beta`, `In progress`, `Core`, `v1.0`, `Archived`, plus automatic passthrough for custom values).
   - Wired `page.cards === "compact"` into `studio/src/components/LivePreview.tsx` to match on-chain `CardStyleCompact` rendering: `showcase`, `services`, and `feed` now switch from `<gno-frame>` cards to tight inline lists/rows, with tighter card padding and section spacing.
+
+- **2026-12-09 (Studio AI Agent — Multi-Select Checkboxes & Strict Anti-Hallucination):**
+  - Updated `studio/src/app/api/generate-croftfile/route.ts` to auto-infer `multiple: true` (checkboxes instead of radios) in `sanitizeQuestions` whenever an Approval Card question asks about widgets, extras, features, or sections to include (while preserving single-select radios for page type, theme, accent, style, and avatar).
+  - Hardened `SYSTEM_PROMPT` (`hero` spec, few-shot example, and explicit **STRICT ANTI-HALLUCINATION & QUESTION RULES**) to forbid invented URLs (`gno.land`, `example.com`, `vercel.com`, etc.) and unrequested Hero badges (and fixed `hero` badge syntax so `badge=` is never emitted literally).
+  - Added deterministic server-side `stripHallucinatedAdditions` (`extractAllowedDomains` + `isUrlGrounded`) to strip any `hero` CTA URL or `links` entry whose domain never appeared in the conversation or `currentCroftfile`, and to strip unrequested `hero` badges (or literal `badge=` prefixes if a badge was requested).
+  - Updated `checkGeneratedCompleteness` to scan `allUserText` across all user turns (not just the latest message) so stated GNOT funding goals (e.g., `226 GNOT`) are preserved in `donate` (`goal=226`) after multi-turn Approval Card answers.
