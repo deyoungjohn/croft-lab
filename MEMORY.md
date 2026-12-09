@@ -73,6 +73,11 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
 
 ## 5. Chronological Change Log
 
+### 2026-12-09 — Studio BeUI `AgentProgress` Loader, Tighter Trace Spacing & `HUMAN_TODO.md` (Cloud Orchestrator)
+- **BeUI `AgentProgress` Loader (`studio/src/components/agents/loading-states/agent-progress.tsx`):** Installed `@beui/agent-progress` and wired it via `AgentActivity`'s `renderWorkingStatus` (animated 3×3 grid + live phase label `Thinking` / `Drafting Croftfile` / `Validating` + ticking timer) in `PromptBuilder.tsx`.
+- **Reduced Whitespace Between Loader & Agent Trace:** Removed duplicate `MessageTyping` dots, tightened `MessageContent` (`gap-0.5`), reduced working `AgentActivity` `maxHeight` (`160` → `108`) and inner `py-0.5` padding so the trace sits directly under the loader with zero dead vertical gap.
+- **Pre-Submission QA Checklist (`croft-lab/HUMAN_TODO.md`):** Added a comprehensive human checklist covering Onyx deploy, creating all 5 page types + all 4 Project sub-templates, creating/testing 20 widgets end-to-end, clicking every Studio & on-chain `gnoweb` button, `gnomcp` verification, docs, demo video, and DoraHacks submission.
+
 ### 2026-12-09 — Studio BeUI Agent Components (Message, AgentActivity, ApprovalCard) + Human-in-the-Loop Confirmation & Empty-Response Fix (Cloud Orchestrator)
 - **Installed Official BeUI Agent Components (`studio/src/components/agents/`):** Unpacked `@beui/message`, `@beui/agent-activity`, and `@beui/approval-card` (+ `@floating-ui/dom` and BeUI semantic tokens in `globals.css`/`tailwind.config.ts`, with React 18 ref compatibility fixes).
 - **Human-in-the-Loop Confirmation & Real Agent Trace (`/api/generate-croftfile/route.ts`):**
