@@ -73,6 +73,10 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
 
 ## 5. Chronological Change Log
 
+### 2026-12-09 — Switch Studio Default LLM to NVIDIA Nemotron 3.5 Super VL 120B (`:free`) & Full Page-Specific ApprovalCard Questions (Cloud Orchestrator)
+- **Switched Default Model (`studio/src/app/api/generate-croftfile/route.ts`, `studio/.env.example`):** Set `DEFAULT_MODEL` to verified live `nvidia/nemotron-3.5-super-vl:free` (120B MoE, 12B active, 1M context, 100% uptime) and replaced retired `:free` fallbacks (`qwen3-coder:free`, `llama-3.3-70b-instruct:free`, `gemma-3-27b-it:free`) with verified live free models from OpenRouter's `/api/v1/models` catalog (`nvidia/nemotron-3-ultra-550b-a55b:free`, `google/gemma-4-31b-it:free`, `nvidia/nemotron-3.5-lightning:free`, `openrouter/free`).
+- **Complete Minimum-Required ApprovalCard Questions:** Raised `sanitizeQuestions` cap from 3 → 6, expanded `SYSTEM_PROMPT` with exact minimum required questions per page type (Project, Event, Campaign, Community, Portfolio, and unspecified type — 4–6 targeted steps covering title/focus, page type/sub-style, widgets, links/goal/schedule, and theme/accent), and upgraded `buildFallbackClarificationCard` from 2 → 4 questions.
+
 ### 2026-12-09 — Hardened Studio LLM Pipeline: Zero Blank Pages, Widget Alias Normalizer, Requested-Widget Verification & ApprovalCard Fallback (Cloud Orchestrator)
 - **Fixed 0-Widget Blank Page Bug (`studio/src/app/api/generate-croftfile/route.ts`):**
   - Added `normalizeRawCroftfile` before `parseCroftfile` to unescape literal `\n`, strip code fences/bullets, fix `widget: <kind>: <cfg>` colon typos, and map common LLM widget aliases (`updates`/`status-updates` → `feed`, `funding`/`crowdfunding`/`goal` → `donate`, `works` → `showcase`, etc.).
