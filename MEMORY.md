@@ -304,3 +304,7 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
 
 - **2026-12-08 (Agent Swarm Project Template):**
   - Added `project:swarm` (`🤖 Project: Agent Swarm`) across `gno/p/croftkit/v0/pagetype.gno`, `gno/r/croft/v0/croft.gno`, and `studio/src/{lib/templates.ts,components/VisualBuilder.tsx,components/StudioApp.tsx}` (automatically surfaced on `:start` via `ProjectTemplateVariants()` and selectable in Studio under Project templates).
+
+- **2026-12-08 (Selected Works Status Select & Compact Density Live Preview):**
+  - Replaced `ShowcaseForm` status text input in `studio/src/components/WidgetForm.tsx` with a `MorphSelect` dropdown (`No status`, `Live`, `Active`, `Beta`, `In progress`, `Core`, `v1.0`, `Archived`, plus automatic passthrough for custom values).
+  - Wired `page.cards === "compact"` into `studio/src/components/LivePreview.tsx` to match on-chain `CardStyleCompact` rendering: `showcase`, `services`, and `feed` now switch from `<gno-frame>` cards to tight inline lists/rows, with tighter card padding and section spacing.
