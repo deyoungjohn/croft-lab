@@ -73,6 +73,13 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
 
 ## 5. Chronological Change Log
 
+### 2026-12-09 — Hardened Studio LLM Pipeline: Zero Blank Pages, Widget Alias Normalizer, Requested-Widget Verification & ApprovalCard Fallback (Cloud Orchestrator)
+- **Fixed 0-Widget Blank Page Bug (`studio/src/app/api/generate-croftfile/route.ts`):**
+  - Added `normalizeRawCroftfile` before `parseCroftfile` to unescape literal `\n`, strip code fences/bullets, fix `widget: <kind>: <cfg>` colon typos, and map common LLM widget aliases (`updates`/`status-updates` → `feed`, `funding`/`crowdfunding`/`goal` → `donate`, `works` → `showcase`, etc.).
+  - Added `checkGeneratedCompleteness` requiring `>= 2` widgets on fresh builds, checking that every widget explicitly requested in the prompt (`roadmap`, `poll`, `rsvp`, `schedule`, `faq`, `feed`, `donate`, etc.) is present, and enforcing `goal=<amount>` on `donate` when a GNOT goal is stated.
+  - Upgraded auto-repair to 2 passes and added a **hard safety guard**: if a build still parses to 0 widgets (or omits a Croftfile), the server NEVER syncs a blank page to Live Preview—it automatically surfaces an `ApprovalCard` (`kind: "questions"`) asking the user to confirm page type and widgets.
+  - Added a concrete few-shot Croftfile example in `SYSTEM_PROMPT` and stricter vague-prompt confirmation rules.
+
 ### 2026-12-09 — Studio BeUI `AgentProgress` Loader, Tighter Trace Spacing & `HUMAN_TODO.md` (Cloud Orchestrator)
 - **BeUI `AgentProgress` Loader (`studio/src/components/agents/loading-states/agent-progress.tsx`):** Installed `@beui/agent-progress` and wired it via `AgentActivity`'s `renderWorkingStatus` (animated 3×3 grid + live phase label `Thinking` / `Drafting Croftfile` / `Validating` + ticking timer) in `PromptBuilder.tsx`.
 - **Reduced Whitespace Between Loader & Agent Trace:** Removed duplicate `MessageTyping` dots, tightened `MessageContent` (`gap-0.5`), reduced working `AgentActivity` `maxHeight` (`160` → `108`) and inner `py-0.5` padding so the trace sits directly under the loader with zero dead vertical gap.
