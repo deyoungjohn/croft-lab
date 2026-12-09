@@ -73,6 +73,11 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
 
 ## 5. Chronological Change Log
 
+### 2026-12-08 — Studio OpenRouter LLM Croftfile Generator + Ephemeral Lifted Prompt State (Cloud Orchestrator)
+- **Lifted AI Prompt & Chat State (`StudioApp.tsx`, `PromptBuilder.tsx`):** Moved `PromptSessionState` (prompt textarea input, multi-turn conversation history, follow-up chips, `gnomcp` paste box, status/error) into `StudioApp.tsx` React state so switching between **Visual Drag & Drop** and **AI Prompt / gnomcp** never wipes user input or chat history. Strictly ephemeral (zero `localStorage`/`sessionStorage`/DB; wiped completely on tab close; included in `beforeunload` warning).
+- **Real OpenRouter LLM Backend (`studio/src/app/api/generate-croftfile/route.ts`):** Replaced the naive regex heuristic in `PromptBuilder` with a stateless Next.js API route calling OpenRouter (`OPENROUTER_API_KEY`, default `openrouter/free`, overridable via `OPENROUTER_MODEL`). Decodes user intent, compiles a Croftfile, validates server-side with `parseCroftfile` + `validateStudioPage`, runs 1 automatic self-repair pass on any validation errors, returns clickable follow-up suggestions, and sets `Cache-Control: no-store`. If `OPENROUTER_API_KEY` is missing, returns an explicit 503 setup error (no silent fake fallback). Documented in `studio/.env.example`.
+- **Adena Mobile Research:** Verified Adena has no native iOS or Android app (desktop Chrome/Chromium extension only).
+
 ### 2026-12-06 — Studio Strict Single-Emoji Validation & Pre-Adena On-Chain Slug Uniqueness Check (Cloud Orchestrator)
 - Added `validateSingleEmoji` in `studio/src/lib/croftfile.ts` using `Intl.Segmenter` (grapheme clusters) + Unicode `\p{Extended_Pictographic}` / `\p{Regional_Indicator}{2}` regex + 16-byte cap; wired into the Emoji Picker modal's custom input with a zero-shift inline error line rejecting plain text, numbers, and multiple emojis.
 - Added Next.js API route `studio/src/app/api/check-slug/route.ts` querying `croft/v0.OwnerOf` and `IsEditor` via Gno ABCI `vm/qeval` (local `gnodev` or Onyx testnet); wired live debounced (350ms) and blocking pre-Adena slug uniqueness checks in `StudioApp.tsx`.
