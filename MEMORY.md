@@ -392,3 +392,8 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
   - Upgraded `WidgetStudioBuilder.tsx` `Items` rows to comfortable multi-line `<textarea>` inputs for `Bullet List`, `Callout`, and long copy (`> 60` chars).
   - Removed the generic literal `"Metric"` fallback label in `WidgetLivePreview.tsx` when `Stat Row` items omit `|`, matching on-chain `custom_widgets.gno`.
   - Verified cleanly with `npm run typecheck` (`tsc --noEmit`: 0 errors).
+
+- **2026-12-11 (Audit P0 #1 — AI Builder Dynamic Word-Length Timeouts, Retry & Widget AI UX):**
+  - Added `studio/src/lib/aiTimeout.ts` (`computePerModelTimeoutMs` + `remainingModelTimeoutMs`) scaling per-model upstream timeouts by prompt word count (`14s + 300ms/word + 4s` when editing, clamped `14s–38s`) and clamping against a `55s` overall request deadline.
+  - Updated `generate-croftfile/route.ts` and `generate-widget/route.ts` with `export const maxDuration = 60`, dynamic word-length timeouts, and faster fallback ordering (`google/gemma-4-31b-it:free` and `nvidia/nemotron-3.5-lightning:free` before `nemotron-3-ultra-550b-a55b:free`).
+  - Added 1-click **Retry** buttons to failed turns in `PromptBuilder.tsx` and `WidgetPromptBuilder.tsx` (without duplicating user bubbles), renamed Widget Studio's sub-tab to **`AI Prompt`** in `StudioApp.tsx`, and changed Widget Studio example chips to populate & focus the textarea instead of auto-submitting (`tsc --noEmit`: 0 errors).
