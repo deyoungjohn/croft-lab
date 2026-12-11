@@ -73,6 +73,11 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
 
 ## 5. Chronological Change Log
 
+### 2026-12-11 — Widget Studio Add Element Modal Parity, Centered `<dialog>` & Empty Canvas Fix (Cloud Orchestrator)
+- **Fixed Undeletable Last Element (`WidgetStudioBuilder.tsx`, `StudioApp.tsx`):** Removed the phantom empty-item fallback in `removeItem` and changed `createInitialWidgetDraft()` to initialize `items: []` with the same dashed empty-canvas card as Page Studio.
+- **Guaranteed Modal Centering (`modal-dialog.tsx`):** Added explicit `fixed inset-0 m-auto` on `<dialog>` so all modals center reliably in the viewport.
+- **Matched Page Studio Add Widgets Modal (`WidgetStudioBuilder.tsx`, `widgetElements.ts`):** Replicated `VisualBuilder`'s `max-w-2xl` modal shell, emerald trigger button, categorized 2-column grid (`Structure`, `Data & Lists`, `Callouts & Code`), multi-select checkmarks with remaining-slot caps, and `Cancel` / `OK (N)` footer (`npm run typecheck` passing).
+
 ### 2026-12-11 — Morphing Tabs Solid Canvas-Centered Rail & `gnoweb`-Supported Widget Element Picker Modal (Cloud Orchestrator)
 - **Morphing Tabs (`studio/src/components/motion/morphing-tabs.tsx`, `StudioApp.tsx`):**
   - Removed all `<linearGradient>` fills/strokes from `MorphingTabs`; active tab now uses a solid `#141418` raised liquid surface, solid `#3f3f46` stroke, and a solid `#10b981` (`2.5px`) bottom emerald indicator bar synced to `activeLeft`/`activeWidth`.
