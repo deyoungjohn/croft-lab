@@ -417,3 +417,7 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
   - **Pipe Parsing in `Bullet List` & `Callout` (`WidgetLivePreview.tsx`, `gno/r/croft/v0/custom_widgets.gno`):** Parsed `Label | Value` as bold **Label:** Value across `Bullet List` and `Callout` in both Studio preview and on-chain `noCodeWidget.Render`.
   - **Validation Polish (`VisualBuilder.tsx`, `WidgetStudioBuilder.tsx`, `StudioApp.tsx`):** Suppressed premature red border on brand-new untouched `Callout` (`tip :: `) until submit/edit; required at least one non-empty item in `validateCustomWidgetDraft` (with scroll-to-error in `handlePublishWidget`).
   - **Toast Placement (`StudioApp.tsx`):** Moved transient action/Undo toasts to top-center below the header so they never overlap the preview footer on desktop or bottom inputs on `390px` mobile (`tsc --noEmit`: 0 errors; `gno test ./r/croft/v0/...`: PASS).
+
+- **2026-12-12 (Rebased BeUI MorphingTabs + Widget Studio Drag Handles):**
+  - Rebased centered, unremovable BeUI `MorphingTabs` (`studio/src/components/motion/morphing-tabs.tsx`) onto latest `main` in `StudioApp.tsx` with `shrink-0` to preserve independent desktop split-pane scrolling.
+  - Upgraded `WidgetStudioBuilder.tsx` Items reordering from Up/Down arrow buttons to BeUI `SortableStack` (`SortableListHandle`, keyboard ArrowUp/ArrowDown, and `SortableListUndo`), matching Pages Studio (`tsc --noEmit`: 0 errors).
