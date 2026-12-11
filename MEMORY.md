@@ -73,6 +73,14 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
 
 ## 5. Chronological Change Log
 
+### 2026-12-11 — Morphing Tabs Solid Canvas-Centered Rail & `gnoweb`-Supported Widget Element Picker Modal (Cloud Orchestrator)
+- **Morphing Tabs (`studio/src/components/motion/morphing-tabs.tsx`, `StudioApp.tsx`):**
+  - Removed all `<linearGradient>` fills/strokes from `MorphingTabs`; active tab now uses a solid `#141418` raised liquid surface, solid `#3f3f46` stroke, and a solid `#10b981` (`2.5px`) bottom emerald indicator bar synced to `activeLeft`/`activeWidth`.
+  - Scoped `<MorphingTabs />` over the **Canvas pane** (`width: ${canvasPct}%` on desktop) with a seamless continuation bar over the Preview pane, passing `layoutKey={canvasPct}` so tab geometry snaps synchronously while dragging the split-pane slider.
+- **Widget Studio `gnoweb`-Supported Element Picker Modal (`studio/src/lib/widgetElements.ts`, `WidgetStudioBuilder.tsx`, `WidgetLivePreview.tsx`, `LivePreview.tsx`, `gno/r/croft/v0/custom_widgets.gno`):**
+  - Replaced plain `+ Add Item` with `+ Add Element` opening a `ModalDialog` offering strictly the 8 `gnoweb`-supported Markdown/GFM elements inside `<gno-foreign>`: **Section Header (`[h]`)**, **Text Block (`[p]`)**, **Key-Value Row (`Label | Value`)**, **Bullet Point**, **Static Checklist Item (`[x]` / `[ ]`)**, **Quote / Note (`[q]`)**, **Inline Code / Command (`[c]`)**, and **Divider (`[hr]`)**.
+  - Added dedicated per-element editors (toggleable `[ ]`/`[x]` button, side-by-side Label/Value inputs, Divider bar, multi-line paragraph textarea) and synchronized 1-to-1 rendering across `WidgetLivePreview.tsx`, `LivePreview.tsx`, and `gno/r/croft/v0/custom_widgets.gno` (`TestNoCodeWidgetGnowebElements` + `npm run typecheck` passing).
+
 ### 2026-12-09 — Studio Imperative Follow-Up Pills, Bare-Domain `https://` Auto-Normalization & Clean Footer (Cloud Orchestrator)
 - **Removed Synced Footer (`PromptBuilder.tsx`):** Removed `:slug · X widgets synced` `MessageFooter` from assistant turns.
 - **Auto-Normalized Bare Domain URLs (`studio/src/app/api/generate-croftfile/route.ts`):** Added `normalizeUrlToken` & `normalizeWidgetCfgUrls` inside `normalizeRawCroftfile` so bare domains like `vercel.com` or `gno.land` in `hero` CTAs, `links`, and `showcase` are automatically upgraded to `https://...` before validation (eliminating false validation notes).
