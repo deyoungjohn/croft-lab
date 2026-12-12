@@ -73,6 +73,13 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
 
 ## 5. Chronological Change Log
 
+### 2026-12-12 — Widget Singleton & Per-Element Validation + Unclipped Full-Height Split Workspace (Cloud Orchestrator)
+- **Singleton Element Restriction & Per-Element Validation (`widgetElements.ts`, `WidgetStudioBuilder.tsx`, `types.ts`):**
+  - Marked `Section Header` (`heading`) as `singleton: true` (max 1 per widget while checklists, quotes, bullets, key-value rows, paragraphs, code, and dividers remain repeatable).
+  - Locked already-added singleton elements in the **Add Elements** modal with an `"Already added"` badge + disabled state (mirroring Page Studio's `VisualBuilder`), added a commit-time guard, added per-row inline validation for empty or duplicate elements (`onBlurCapture` + `showErrors`), and filtered empty/prefix-only elements out of `compileCustomWidgetCfg`.
+- **Unclipped Full-Height Parent Container (`StudioApp.tsx`, `WidgetLivePreview.tsx`):**
+  - Removed `lg:h-dvh lg:overflow-hidden` from the outer Studio wrapper and fixed-height overflow clipping from `<main>`, `#studio-canvas`, and `#studio-preview` (and switched `WidgetLivePreview` to `min-h-full`) so the parent container grows naturally to fit any canvas or preview height without clipping at the bottom (`npm run typecheck` passing).
+
 ### 2026-12-11 — Widget Studio Add Element Modal Parity, Centered `<dialog>` & Empty Canvas Fix (Cloud Orchestrator)
 - **Fixed Undeletable Last Element (`WidgetStudioBuilder.tsx`, `StudioApp.tsx`):** Removed the phantom empty-item fallback in `removeItem` and changed `createInitialWidgetDraft()` to initialize `items: []` with the same dashed empty-canvas card as Page Studio.
 - **Guaranteed Modal Centering (`modal-dialog.tsx`):** Added explicit `fixed inset-0 m-auto` on `<dialog>` so all modals center reliably in the viewport.
