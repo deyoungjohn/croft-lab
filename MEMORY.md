@@ -73,6 +73,10 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
 
 ## 5. Chronological Change Log
 
+### 2026-12-12 — Real Windows Chrome Desktop Audit Polish: Exact 100vh Split Panes & Above-the-Fold Spacing (Cloud Orchestrator)
+- **Eliminated Sticky Header Occlusion & Windows Double Scrollbars (`StudioApp.tsx`):** Locked the desktop outer shell to `lg:h-screen lg:max-h-screen lg:min-h-0 lg:overflow-hidden` so `<header>` and `<MorphingTabs>` sit as fixed `shrink-0` siblings above `<main>`, while `#studio-canvas` and `#studio-preview` scroll independently inside `100%` of the remaining viewport height — eliminating the `84.8px` header occlusion on the preview `Dark`/`Light` button, preventing adjacent Windows classic double scrollbars, keeping `Pages | Widget Studio` tabs always pinned, and centering the vertical divider handle via `my-auto`.
+- **Above-the-Fold Breathing Room on `791px` Laptops (`VisualBuilder.tsx`):** Tightened section spacing (`space-y-5` → `space-y-3`) and padding in `1. Page Type` and `2. Page Identity & Style` (`p-4` → `p-3`, `py-2.5` → `py-2`) so `3. Widgets (0/12)` and `Add Widget` sit comfortably above the fold on 14–16" HiDPI Windows laptops (`npm run typecheck` passing).
+
 ### 2026-12-12 — Neutral Studio/gnoweb Preview Background & Slider Handle Z-Index Fix (Cloud Orchestrator)
 - **Faithful `gnoweb` / Studio Preview Background (`LivePreview.tsx`):** Removed per-theme background tints (`moss` green / `ember` / `oak` surface overrides) and matched the neutral Studio/`gnoweb` background (`bg-[#09090b]` dark / `bg-[#fafafa]` light) because `gnoweb` renders pure Markdown on its own fixed background without themed page backgrounds.
 - **Unclipped Split-Pane Slider Handle (`StudioApp.tsx`):** Added `z-20` to the slidable vertical divider so the sticky `#studio-preview` pane never paints over the right half of the `GripVertical` handle pill (`npm run typecheck` passing).
