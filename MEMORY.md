@@ -73,6 +73,10 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
 
 ## 5. Chronological Change Log
 
+### 2026-12-12 — Neutral Studio/gnoweb Preview Background & Slider Handle Z-Index Fix (Cloud Orchestrator)
+- **Faithful `gnoweb` / Studio Preview Background (`LivePreview.tsx`):** Removed per-theme background tints (`moss` green / `ember` / `oak` surface overrides) and matched the neutral Studio/`gnoweb` background (`bg-[#09090b]` dark / `bg-[#fafafa]` light) because `gnoweb` renders pure Markdown on its own fixed background without themed page backgrounds.
+- **Unclipped Split-Pane Slider Handle (`StudioApp.tsx`):** Added `z-20` to the slidable vertical divider so the sticky `#studio-preview` pane never paints over the right half of the `GripVertical` handle pill (`npm run typecheck` passing).
+
 ### 2026-12-12 — UX Re-Audit V2 Complete Fix Sweep (P0 #1–#3, P1 #4–#6, P2 #7–#8) (Cloud Orchestrator)
 - **P0 #1 Sticky Independent Desktop Preview Scroll Without Clipping (`StudioApp.tsx`):** Kept the outer workspace & canvas full-height unclipped (`flex min-h-screen flex-col`) while making `#studio-preview` sticky and independently scrollable on desktop (`lg:sticky lg:top-[57px] lg:h-[calc(100dvh-57px)] lg:self-start lg:overflow-y-auto`), keeping Live Preview and its Light/Dark toggle visible during long canvas scrolls with zero bottom clipping.
 - **P0 #2 AI Truncated JSON Leak & Automatic Model Fallback (`api/generate-croftfile/route.ts`):** Added `looksLikeBrokenJson` so truncated JSON responses are never leaked into `mode: "chat"`, and updated `callOpenRouterWithRetry` to immediately fall back to the next model when an upstream model returns truncated/unparseable JSON.
