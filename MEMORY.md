@@ -73,6 +73,14 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
 
 ## 5. Chronological Change Log
 
+### 2026-12-12 — UX Re-Audit V2 Complete Fix Sweep (P0 #1–#3, P1 #4–#6, P2 #7–#8) (Cloud Orchestrator)
+- **P0 #1 Sticky Independent Desktop Preview Scroll Without Clipping (`StudioApp.tsx`):** Kept the outer workspace & canvas full-height unclipped (`flex min-h-screen flex-col`) while making `#studio-preview` sticky and independently scrollable on desktop (`lg:sticky lg:top-[57px] lg:h-[calc(100dvh-57px)] lg:self-start lg:overflow-y-auto`), keeping Live Preview and its Light/Dark toggle visible during long canvas scrolls with zero bottom clipping.
+- **P0 #2 AI Truncated JSON Leak & Automatic Model Fallback (`api/generate-croftfile/route.ts`):** Added `looksLikeBrokenJson` so truncated JSON responses are never leaked into `mode: "chat"`, and updated `callOpenRouterWithRetry` to immediately fall back to the next model when an upstream model returns truncated/unparseable JSON.
+- **P0 #3 & P1 #6 Publish Gates (`StudioApp.tsx`):** Disabled `Publish Widget` whenever `widgetErrors.totalBytes` (> 512 B) or `widgetErrors.items` (0 elements, blank rows, or duplicate singletons) is set, and aligned `Publish Page` to disable when total bytes or any slot exceeds 512 B.
+- **P1 #4 AI Widget Parameter Hygiene (`LivePreview.tsx`, `WidgetForm.tsx`, `api/generate-widget/route.ts`):** Enabled `goal`, `label`, and `beneficiary` on both `donate` and `tipjar` in Live Preview and Visual Drag & Drop; updated Widget AI prompt + reply hint so omitted CTA URLs are never falsely claimed in `description` and the user is prompted to paste their `https://` URL.
+- **P1 #5 Sanitize Invalid URLs in Compiled Croftfile (`croftfile.ts`):** Added `sanitizeWidgetCfgForCompile` and URL guards in `compileCroftfile` so `javascript:` / `http://` URLs never appear verbatim in the Croftfile modal or `gnokey` CLI snippet.
+- **P2 #7 & #8 (`StudioApp.tsx`, `LivePreview.tsx`):** Tracked `justStartedBlankRef` so switching page types (e.g. `Start blank` → `Project`) stays blank on the first click; themed `[TIP]` callout under `Oak` in warm amber/stone instead of hardcoded emerald green (`npm run typecheck` passing).
+
 ### 2026-12-12 — Widget Singleton & Per-Element Validation + Unclipped Full-Height Split Workspace (Cloud Orchestrator)
 - **Singleton Element Restriction & Per-Element Validation (`widgetElements.ts`, `WidgetStudioBuilder.tsx`, `types.ts`):**
   - Marked `Section Header` (`heading`) as `singleton: true` (max 1 per widget while checklists, quotes, bullets, key-value rows, paragraphs, code, and dividers remain repeatable).
