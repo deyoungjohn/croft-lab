@@ -499,3 +499,10 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
   - Wired BeUI `MorphingSearchOverlay` (`studio/src/components/motion/morphing-search-overlay.tsx`) for searching and quick-toggling community widgets with shared `layoutId` morph + keyboard navigation (`↑`/`↓`/`Enter`/`Esc`).
   - Wired BeUI `Pagination` (`studio/src/components/motion/pagination.tsx`) for paginated Community Widgets browsing (`6` cards per page with sliding `layoutId` pill).
   - `cd studio && ./node_modules/.bin/tsc --noEmit` passed with 0 errors.
+
+### 2026-12-17 — Clean Canvas Badge for Community Widgets + Creator-Configurable `allowMultiple` Per Page
+- **Canvas Slot Header (`studio/src/components/VisualBuilder.tsx`):** Replaced raw `{slot.kind}` badge on community widget canvas cards with the widget's trust tier (`community` / `verified`) so no `g1...` address or namespace prefix ever appears on the canvas.
+- **Creator-Configurable Repeatability (`AllowMultiple`) End-to-End:**
+  - **On-chain (`gno/r/croft/v1/state.gno`, `plugins.gno`, `custom_widgets.gno`, `croft_test.gno`):** Added `AllowMultiple bool` to `KindEntry` and `noCodeWidget`, added `PublishCustomWidgetWithOptions(..., allowMultiple bool)` (keeping 5-arg `PublishCustomWidget` backward-compatible with default `false`), supported optional `AllowMultiple() bool` on third-party realm widgets in `RegisterKind`, and appended the 8th `allowMultiple` column (`true`/`false`) to `CommunityCatalog()`.
+  - **Studio (`types.ts`, `api/catalog/route.ts`, `adena.ts`, `StudioApp.tsx`, `WidgetStudioBuilder.tsx`, `VisualBuilder.tsx`):** Added an **Allow multiple per page** toggle switch in Widget Studio, parsed `allowMultiple` from `CommunityCatalog()`, and wired `VisualBuilder.tsx` (both modal cards and `MorphingSearchOverlay`) to read `allowMultiple` — greying out single-use widgets once added to a page while keeping repeatable widgets selectable with a `Repeatable` tag.
+  - Verified: All 10 Gno packages pass `gno test ./gno/...` and Studio passes `tsc --noEmit`.
