@@ -519,3 +519,12 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
   - Added `MaxDurationBlocks = int64(10_000_000)` cap in `gno/r/poll/v1/poll.gno` to prevent `int64` overflow on `closeHeight` / `closeUnix`.
   - Hardened `SetStudioURL` in `gno/r/croft/v1/croft.gno` with length, single-line printable, forbidden-character, and `croftkit.ValidateHTTPSURL` validation.
   - Added regression test suite `gno/r/croft/v1/security_hardening_test.gno`; all 10 Gno packages pass `gno test ./gno/...`.
+### 2026-12-17 — Final Pre-Mainnet Audit Hardening + `gnoland-1` Mainnet Target
+- **Final `.gno` Security Fixes (`fix/pre-mainnet-final-hardening`):**
+  - Fixed admin kill-switch & tier bypass in `gno/r/croft/v1/custom_widgets.gno` (`publishCustomWidgetInternal`): disabled custom widgets can no longer self-reenable via `PublishCustomWidget`, and admin-granted `verified` tier is preserved on creator updates.
+  - Added validated `Description` snapshot on `KindEntry` (`state.gno`, `plugins.gno`, `custom_widgets.gno`, `builder.gno`, `croft.gno`) plus `cleanTSVField` sanitization in `CommunityCatalog()` so hostile third-party realms cannot mutate `Describe()` post-registration to inject TSV rows or corrupt `:catalog` / `Catalog()`.
+  - Replaced remaining `"Onyx"` starter-template references in `gno/p/croftkit/v1/pagetype.gno` (`Project` and `Portfolio` templates) with `"Gno.land"`.
+  - Added `TestFinalPreMainnetAuditHardening` in `gno/r/croft/v1/security_hardening_test.gno` (10/10 Gno packages pass `gno test ./gno/...`).
+- **Mainnet (`gnoland-1`) Deploy & Studio Support:**
+  - Updated `scripts/deploy.sh` with `--mainnet` (dry-run) and `--confirm-mainnet` (`gnoland-1`, `https://rpc.gno.land:443`) alongside `--confirm-onyx`.
+  - Added `mainnet` (`gnoland-1`, `https://gno.land`, `https://rpc.gno.land:443`) to Studio (`types.ts`, `adena.ts`, `StudioApp.tsx`, and `/api/{catalog,check-slug,get-page}`), configurable via `NEXT_PUBLIC_DEFAULT_NETWORK=mainnet`; `tsc --noEmit` passes with 0 errors.
