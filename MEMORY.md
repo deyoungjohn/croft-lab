@@ -506,3 +506,16 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
   - **On-chain (`gno/r/croft/v1/state.gno`, `plugins.gno`, `custom_widgets.gno`, `croft_test.gno`):** Added `AllowMultiple bool` to `KindEntry` and `noCodeWidget`, added `PublishCustomWidgetWithOptions(..., allowMultiple bool)` (keeping 5-arg `PublishCustomWidget` backward-compatible with default `false`), supported optional `AllowMultiple() bool` on third-party realm widgets in `RegisterKind`, and appended the 8th `allowMultiple` column (`true`/`false`) to `CommunityCatalog()`.
   - **Studio (`types.ts`, `api/catalog/route.ts`, `adena.ts`, `StudioApp.tsx`, `WidgetStudioBuilder.tsx`, `VisualBuilder.tsx`):** Added an **Allow multiple per page** toggle switch in Widget Studio, parsed `allowMultiple` from `CommunityCatalog()`, and wired `VisualBuilder.tsx` (both modal cards and `MorphingSearchOverlay`) to read `allowMultiple` — greying out single-use widgets once added to a page while keeping repeatable widgets selectable with a `Repeatable` tag.
   - Verified: All 10 Gno packages pass `gno test ./gno/...` and Studio passes `tsc --noEmit`.
+### 2026-12-17 — Pre-Mainnet Gno Security & Hardcoding Audit Hardening
+- **Full `.gno` Sweep & `@app-security-auditor` Patches (`fix/pre-mainnet-security-hardening`):**
+  - Replaced hardcoded Onyx testnet faucet FAQ copy in `gno/p/croftkit/v1/pagetype.gno` with mainnet-accurate GNOT gas/storage-deposit copy.
+  - Replaced raw byte slicing (`title[:MaxTitleBytes]`) in `gno/r/rsvp/v1/rsvp.gno` with UTF-8 safe `croftkit.EnforceBudget(title, MaxTitleBytes)`.
+  - Fixed `goalReached` check in `gno/r/croft/v1/render.gno` to include `donate` widgets alongside `tipjar`.
+  - Enforced `requireSinglePortfolio` across `ApplyCroftfile`, `ApplyCroftfileFor`, `SetTypeFor`, `OfferTransfer`, and `AcceptTransfer`; rejected empty `Title` in `ApplyCroftfile`/`ApplyCroftfileFor`; initialized community feed via `feed.EnableCommunityFromHost` inside `SetTypeFor`.
+  - Added indexed case-insensitive `usernames` `avl.Tree` in `gno/r/croft/v1/state.gno` & `croft.gno`, enforcing unique `SetUsername` (and blocking clashes with `r/sys/users`) and replacing `O(N)` `profiles.Iterate` in `resolveMemberAddress` with `O(log N)` lookup.
+  - Normalized `
+` -> `
+` in `gno/r/feed/v1/feed.gno` (`EditPost`) and added `croftkit.ValidatePageID(pageID)` in `feed.AddMember`.
+  - Added `MaxDurationBlocks = int64(10_000_000)` cap in `gno/r/poll/v1/poll.gno` to prevent `int64` overflow on `closeHeight` / `closeUnix`.
+  - Hardened `SetStudioURL` in `gno/r/croft/v1/croft.gno` with length, single-line printable, forbidden-character, and `croftkit.ValidateHTTPSURL` validation.
+  - Added regression test suite `gno/r/croft/v1/security_hardening_test.gno`; all 10 Gno packages pass `gno test ./gno/...`.
