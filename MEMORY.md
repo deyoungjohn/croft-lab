@@ -528,3 +528,20 @@ All 7 open questions from Blueprint §14 are **RESOLVED** in `croft/docs/VERIFY.
 - **Mainnet (`gnoland-1`) Deploy & Studio Support:**
   - Updated `scripts/deploy.sh` with `--mainnet` (dry-run) and `--confirm-mainnet` (`gnoland-1`, `https://rpc.gno.land:443`) alongside `--confirm-onyx`.
   - Added `mainnet` (`gnoland-1`, `https://gno.land`, `https://rpc.gno.land:443`) to Studio (`types.ts`, `adena.ts`, `StudioApp.tsx`, and `/api/{catalog,check-slug,get-page}`), configurable via `NEXT_PUBLIC_DEFAULT_NETWORK=mainnet`; `tsc --noEmit` passes with 0 errors.
+### 2026-12-17 — External Security Audit Remediation (`H-01`–`H-09`, `M-01`–`M-10`, Key Lows)
+- **`tipjar/v1/tipjar.gno` (`H-01`, `H-02`, `H-03`, `M-04`, `M-05`, `L-07`, `L-10`):**
+  - Rejected `SetGoalCap` when `j.paidOut` is true (`H-01`).
+  - Allowed exact-remainder contributions (`amt == rem`) when `0 < rem < MinTipUgnot` (`H-02`) and fixed overflow-safe `parseGnotDecimal` & `amt > rem` (`L-07`).
+  - Added `deadlineHeight` (default 30 days / `SetDeadline` up to 1 year) enabling self-service `ClaimRefund` after expiration (`H-03`).
+  - Allowed `SyncGoalCapFromHost` to clear `capUgnot`/`beneficiary` when removed and `escrowUgnot == 0` (`M-04`); blocked reopening closed campaigns while `escrowUgnot > 0` (`M-05`); fixed closed zero-escrow campaign banner (`L-10`).
+- **`croft/v1` (`H-04`, `H-05`, `H-06`, `M-01`, `M-02`, `M-03`, `M-07`, `L-01`–`L-03`, `L-05`):**
+  - Cleared `page.Editors` and re-synced stateful widget hooks in `AcceptTransfer`, plus added `EditorsOf` (`H-04`, `M-02`).
+  - Unified `SetUsername` and `SetProfile` via `claimDisplayName` with case-insensitive `r/sys/users` + `usernames` ownership checks (`H-05`, `L-03`).
+  - Guarded `createPage` against overwrites, made `makeAddressAlias` collision-safe, blocked squatting others' `g1...` addresses, fixed `CreatePage` sub-page chaining/type, and enforced `requireSinglePortfolio` in `Claim` (`H-06`, `L-01`, `L-02`).
+  - Wrapped widget `Render` in `safeRenderWidget` (`revive` + `recover`, `M-01`), stripped `beneficiary=` from on-chain `renderSource` fork links (`M-03`), added `MaxKindsPerNamespace = 25` & `MaxCustomWidgetsPerOwner = 25` (`M-07`), and added `RemoveAdmin` / `RemoveTeamWallet` + strict `isLocalDevURL` in `SetStudioURL` (`L-05`).
+- **`croftkit/v1/safe.gno` (`H-07`, `H-08`, `H-09`, `M-08`, `M-09`, `L-11`):**
+  - Added `MaxURLBytes = 512` and rejected `()[]"'<>\` and `$help`/`%24help`/`&#36;help` in `ValidateHTTPSURL` (`H-07`, `H-08`).
+  - Replaced $O(N^2)$ `strings.ToLower(s[i:])` loops with $O(N)$ zero-alloc ASCII `hasFoldPrefix`, pre-capped `SanitizeForTier` inputs before sanitization, replaced `$help` variants with `[blocked-txlink]`, expanded HTML tag denylist, added `SanitizeCodeSpan` for 404 paths, and fixed `EnforceBudget` for `maxBytes <= 2` (`H-09`, `M-08`, `M-09`, `L-11`).
+- **`feed/v1` & `poll/v1` (`M-10`, `L-12`):**
+  - Added `MaxRepliesPerUserPerPost = 3` and `DeleteReply` in `feed.gno`; truncated before escaping and escaped `&` in `poll.safeButtonAttr`.
+- **Verification:** Added `TestAuditH01ToH09AndMediums` in `security_hardening_test.gno`; all 10 Gno packages pass `gno test ./gno/...`.
